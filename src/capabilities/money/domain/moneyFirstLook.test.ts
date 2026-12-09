@@ -34,3 +34,20 @@ describe('buildMoneyFirstLook', () => {
     expect(buildMoneyFirstLook([transaction(), transaction({ id: 'refund', direction: 'inflow', moneyMeaning: 'category_credit' })], ['account'])?.amountCents).toBe(2300);
   });
 });
+
+import { recentSpending } from './recentSpending';
+
+const months = ['2026-07-31','2026-08-14','2026-09-15','2026-10-13','2026-11-01'];
+const history = months.map(date => transaction({id: date, date}));
+const asOf = '2026-11-17';
+it('averages the last three finished months and links only supporting rows including credits', () => {
+  const receipt = recentSpending([...history, transaction({id:'credit',date:'2026-10-14',direction:'inflow',moneyMeaning:'category_credit',amountCents:300})], ['account'], asOf);
+  expect(receipt?.monthly).toBe(true);
+  expect(receipt?.amountCents).toBe(2200);
+  expect(receipt?.observation?.ids).toEqual([...months.slice(1,4),'credit']);
+});
+it('uses a dated total when a contributing account has only partial history', () => {
+  const receipt = recentSpending([...history, transaction({id:'new',accountId:'new',date:'2026-10-15'})], ['account','new'], asOf);
+  expect(receipt?.monthly).toBe(false);
+  expect(receipt?.observation).toBeUndefined();
+});

@@ -21,6 +21,7 @@ briefs:
   - accounts-inventory-shell
   - app-pause-sentence-builder
   - auto-budget-from-living-target
+  - money-living-giving-saving
   - budget-amount-adjustment
   - budget-app-unlock-review
   - budget-credits-and-income-classification
@@ -53,7 +54,7 @@ briefs:
   - transaction-rule-truth
   - transaction-truth-to-five
 status: shipping
-last_reviewed: 2026-08-31
+last_reviewed: 2026-11-17
 ---
 
 # Money
@@ -103,3 +104,7 @@ connection, import, categories, plans, transaction review/correction, relink,
 refresh, and sync. After confirmed expiration or refund, active Money operations
 and provider sync stop while retained accounts, transactions, and budget history
 remain readable; deletion and required data-management routes remain available.
+
+## Proposed monthly-plan semantics
+
+The linked `money-living-giving-saving` brief is a draft design for a single living allowance with optional giving/saving purposes. It is not implemented or shipped; existing runtime behavior is unchanged.
