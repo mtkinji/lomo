@@ -45,7 +45,7 @@ export type FoodStackParamList = {
   } | undefined;
   EditorialMealCollection: { collectionId: string };
   RecipeEdit: { recipeId?: string };
-  RecipeHome: { recipeId: string; source?: 'meal_plan' };
+  RecipeHome: { recipeId: string; source?: 'meal_plan' | 'home' };
   RecipeCooking: { recipeId: string };
   RecipeReadiness: { recipeId: string; recipeScaleMultiplier: 1 | 2 | 3; source?: 'meal_plan' };
   RecipeCookMode: { recipeId: string; recipeScaleMultiplier: 1 | 2 | 3; source?: 'meal_plan' };
@@ -64,7 +64,7 @@ export type FoodStackParamList = {
     planId?: string;
     planVersion?: number;
     handoffUrl?: string;
-    entryPoint?: 'capability-menu';
+    entryPoint?: 'capability-menu' | 'home';
   } | undefined;
   AlreadyHaveReview: { listId: string };
   GroceryItemEdit: { listId: string; itemId: string };

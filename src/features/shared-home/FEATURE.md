@@ -11,20 +11,22 @@ serves:
   - jtbd-help-us-enjoy-being-together
   - jtbd-trust-this-app-with-my-life
 briefs:
+  - home-daily-plan
   - home-getting-started
   - shared-home
   - kwilt-home-shared-life
   - kwilt-home-connected-moments
 status: shipping
-last_reviewed: 2026-09-10
+last_reviewed: 2026-12-12
 ---
 
 # shared-home
 
 The `kwilt-home-connected-moments` v2 PRD is implemented across people catch-up/history, authorized response previews, expressive posts and galleries, source actions, household contributions, private saves/collections, full-page composition and reading continuity. It uses neutral system actions, 32-point list-owned post separation, 16-point text gutters, and canonical dock geometry. The additive Home migrations are deployed; installed release availability is a separate gate. See `artifacts/home-sharing-review/connected-implementation/verification.md` for native and backend evidence.
 
-Gives Maya one feed-first receiving place for content people intentionally
-share with her, while each capability remains authoritative.
+Moments receives posts and invitations intentionally shared with Maya. The source capability owns the underlying record.
+
+The local [daily Home trial](../../../docs/feature-briefs/home-daily-plan.md) opens eligible personal accounts to Today. Moments contains the social feed and setup guides.
 
 ## Planned surfaces in this folder
 

@@ -474,7 +474,7 @@ export function ActivityDetailRefresh(props: any) {
           left={
             <HeaderActionPill
               onPress={handleBackToActivities}
-              accessibilityLabel="Back to To-dos"
+              accessibilityLabel={props.backLabel ?? 'Back to To-dos'}
               materialVariant="floatingWhite"
             >
               <Icon name="arrowLeft" size={20} color={headerInk} />

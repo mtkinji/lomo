@@ -912,7 +912,12 @@ export function ActivityDetailScreen() {
   const [titleStepsBundleOffset, setTitleStepsBundleOffset] = useState<number | null>(null);
   const [scheduleCardOffset, setScheduleCardOffset] = useState<number | null>(null);
 
+  const fromHome = (route.params as ActivityDetailRouteParams)?.source === 'home';
   const handleBackToActivities = () => {
+    if (fromHome) {
+      rootNavigationRef.navigate('SharedHome', { source: 'manual' });
+      return;
+    }
     const returnToUnifiedChatThreadId = (route.params as ActivityDetailRouteParams)?.returnToUnifiedChatThreadId;
     if (returnToUnifiedChatThreadId) {
       rootNavigationRef.navigate('UnifiedChat', { threadId: returnToUnifiedChatThreadId });
@@ -2545,6 +2550,7 @@ export function ActivityDetailScreen() {
               isCompleted={isCompleted}
               handleSendToShare={handleSendToShare}
               handleBackToActivities={handleBackToActivities}
+              backLabel={fromHome ? 'Back to Home' : 'Back to To-dos'}
               rootNavigationRef={rootNavigationRef}
               activity={activity}
               capture={capture}

@@ -218,7 +218,7 @@ const config = {
           }
         : undefined,
     // Internal build number for TestFlight/App Store (must be monotonically increasing).
-    buildNumber: '138',
+    buildNumber: '139',
     // App-owned disclosures are source-controlled here because ios/ is generated.
     // Third-party SDK manifests are merged by Xcode into the archive privacy report.
     privacyManifests,
