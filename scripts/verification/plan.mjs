@@ -45,7 +45,7 @@ export function buildVerificationPlan(files, base) {
     );
   }
 
-  if (matches(/^(package\.json$|app\.config\.ts$|eas\.json$|\.easignore$|scripts\/money\/|scripts\/ios-testflight|\.github\/workflows\/ios-testflight\.yml$|supabase\/migrations\/)/)) {
+  if (matches(/^(package\.json$|app\.config\.ts$|eas\.json$|\.easignore$|scripts\/money\/|scripts\/ios-testflight|scripts\/ios-local\/|\.github\/workflows\/ios-testflight\.yml$|supabase\/migrations\/)/)) {
     add('node --test scripts/money/backend-contract.test.mjs scripts/ios-testflight-contract.test.mjs',
       'verify backend incompatibility stops the supported release before upload');
   }
