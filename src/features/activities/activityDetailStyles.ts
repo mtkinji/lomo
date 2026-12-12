@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
   },
   headerTypePillTint: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     // backgroundColor is provided at render-time (light-surface material token).
   },
   headerTypePillContent: {

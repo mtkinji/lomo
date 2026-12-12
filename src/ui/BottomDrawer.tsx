@@ -1110,7 +1110,7 @@ export function BottomDrawer({
           keyboardVerticalOffset={0}
           pointerEvents={overlayPointerEvents}
         >
-          <Animated.View style={StyleSheet.absoluteFillObject} pointerEvents="box-none">
+          <Animated.View style={StyleSheet.absoluteFill} pointerEvents="box-none">
             {!hideBackdrop && (
               <Animated.View
                 testID="bottom-drawer.scrim"
@@ -1142,7 +1142,7 @@ export function BottomDrawer({
           importantForAccessibility={inlineSuspended ? 'no-hide-descendants' : 'auto'}
           pointerEvents={overlayPointerEvents}
         >
-          <Animated.View style={StyleSheet.absoluteFillObject} pointerEvents="box-none">
+          <Animated.View style={StyleSheet.absoluteFill} pointerEvents="box-none">
             {!hideBackdrop && (
               <Animated.View
                 testID="bottom-drawer.scrim"
@@ -1339,7 +1339,7 @@ export function BottomDrawerNativeGestureView(props: ViewProps) {
 
 const styles = StyleSheet.create({
   overlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     justifyContent: 'flex-end',
     paddingHorizontal: 0,
     // Inline drawers must win stacking against the rest of the canvas.
@@ -1351,7 +1351,7 @@ const styles = StyleSheet.create({
     elevation: 2000,
   },
   scrim: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   sheet: {
     backgroundColor: colors.shell,

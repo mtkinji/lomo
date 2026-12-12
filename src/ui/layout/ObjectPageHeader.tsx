@@ -150,19 +150,19 @@ export function ObjectPageHeader({
               resizeMode="cover"
             />
           ) : (
-            <Image source={backgroundImageSource} style={StyleSheet.absoluteFillObject} resizeMode="cover" />
+            <Image source={backgroundImageSource} style={StyleSheet.absoluteFill} resizeMode="cover" />
           )}
         </Animated.View>
       ) : null}
       {showFullWidthBackground && blurBackground ? (
         <Animated.View
           pointerEvents="none"
-          style={[StyleSheet.absoluteFillObject, { opacity: resolvedBgOpacity as any }]}
+          style={[StyleSheet.absoluteFill, { opacity: resolvedBgOpacity as any }]}
         >
           <BlurView
             intensity={blurs.headerAction.intensity}
             tint={blurs.headerAction.tint}
-            style={StyleSheet.absoluteFillObject}
+            style={StyleSheet.absoluteFill}
           />
           <View style={styles.headerBlurTint} />
         </Animated.View>
@@ -293,7 +293,7 @@ export function HeaderActionPill({
           <BlurView
             intensity={materialToken.intensity}
             tint={materialToken.tint}
-            style={StyleSheet.absoluteFillObject}
+            style={StyleSheet.absoluteFill}
           />
           <View style={[styles.headerActionCircleTint, { backgroundColor: materialToken.overlayColor }]} />
         </Animated.View>
@@ -364,7 +364,7 @@ export function HeaderActionGroupPill({
           <BlurView
             intensity={materialToken.intensity}
             tint={materialToken.tint}
-            style={StyleSheet.absoluteFillObject}
+            style={StyleSheet.absoluteFill}
           />
           <View style={[styles.headerActionGroupPillTint, { backgroundColor: materialToken.overlayColor }]} />
         </Animated.View>
@@ -383,7 +383,7 @@ const styles = StyleSheet.create({
     zIndex: 50,
   },
   backgroundImageClip: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     // Critical: prevent hero artwork from bleeding into the scroll content below the header.
     overflow: 'hidden',
     // Width-driven render: keep the image centered and let the header height crop top/bottom.
@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   fixedHeaderBackground: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.gray300,
     shadowColor: '#000',
@@ -430,11 +430,11 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
   },
   headerActionCircleBg: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     overflow: 'hidden',
   },
   headerActionCircleTint: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     // backgroundColor set via `materialVariant` (default/onLight) at render-time.
   },
   headerActionCircleFloatingWhite: {
@@ -451,13 +451,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   headerActionGroupPillBg: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   headerActionGroupPillTint: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   headerBlurTint: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: blurs.headerAction.overlayColor,
   },
 });

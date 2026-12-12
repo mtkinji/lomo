@@ -816,7 +816,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   devMenuOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     zIndex: 1,
   },
   devMenu: {

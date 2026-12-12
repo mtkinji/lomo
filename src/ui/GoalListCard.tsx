@@ -406,10 +406,10 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   goalThumbnailGradient: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   goalMosaicLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     padding: spacing.xs,
     justifyContent: 'space-between',
   },
@@ -438,7 +438,7 @@ const styles = StyleSheet.create({
     height: '55%',
   },
   goalContourLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -446,10 +446,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 999,
     borderColor: 'rgba(15,23,42,0.2)',
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   goalPixelLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     padding: spacing.xs,
     justifyContent: 'space-between',
   },

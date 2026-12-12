@@ -304,7 +304,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.canvas,
   },
   mockSurface: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: colors.canvas,
   },
   mockHeader: {
@@ -395,7 +395,7 @@ const styles = StyleSheet.create({
     color: colors.muted,
   },
   greenCurtain: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.pine700, // @kwilt-brand-moment: canonical branded launch curtain under comparison.
@@ -410,7 +410,7 @@ const styles = StyleSheet.create({
     height: MARK_SIZE,
   },
   markPiece: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   wordmark: {
     ...typography.brand,

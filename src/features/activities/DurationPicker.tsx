@@ -191,7 +191,7 @@ function DaysHoursWheelPicker({
                   colors={[colors.shell, 'rgba(0,0,0,0)']}
                   start={{ x: 0.5, y: 0 }}
                   end={{ x: 0.5, y: 1 }}
-                  style={StyleSheet.absoluteFillObject}
+                  style={StyleSheet.absoluteFill}
                 />
               </View>
               <View pointerEvents="none" style={[styles.iosGradientBottom, { height: gradientHeight }]}>
@@ -199,7 +199,7 @@ function DaysHoursWheelPicker({
                   colors={['rgba(0,0,0,0)', colors.shell]}
                   start={{ x: 0.5, y: 0 }}
                   end={{ x: 0.5, y: 1 }}
-                  style={StyleSheet.absoluteFillObject}
+                  style={StyleSheet.absoluteFill}
                 />
               </View>
             </>
@@ -302,7 +302,7 @@ function SingleWheelPicker({
                   colors={[colors.shell, 'rgba(0,0,0,0)']}
                   start={{ x: 0.5, y: 0 }}
                   end={{ x: 0.5, y: 1 }}
-                  style={StyleSheet.absoluteFillObject}
+                  style={StyleSheet.absoluteFill}
                 />
               </View>
               <View pointerEvents="none" style={[styles.iosGradientBottom, { height: gradientHeight }]}>
@@ -310,7 +310,7 @@ function SingleWheelPicker({
                   colors={['rgba(0,0,0,0)', colors.shell]}
                   start={{ x: 0.5, y: 0 }}
                   end={{ x: 0.5, y: 1 }}
-                  style={StyleSheet.absoluteFillObject}
+                  style={StyleSheet.absoluteFill}
                 />
               </View>
             </>

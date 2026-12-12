@@ -181,10 +181,10 @@ function AlertDialog({
 
 const styles = StyleSheet.create({
   fullWindowOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   overlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: colors.scrimStrong,
   },
   frame: {

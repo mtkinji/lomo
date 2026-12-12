@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.shellAlt,
   },
   heroLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   sheet: {
     minHeight: 1,

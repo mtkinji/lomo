@@ -72,9 +72,11 @@ import type { MoneyPlaidLinkSession } from '../native/moneyPlaidLinkTypes';
 import type { MoneyStackParamList } from '../navigation/types';
 import { reconcileLivingPlan } from '../runtime/livingPlanReconciliation';
 import { MoneyScreenFrame } from './MoneyScreenFrame';
-import { MoneyFirstLookScreen } from './MoneyFirstLookScreen';
-import { buildMoneyFirstLook } from '../domain/moneyFirstLook';
-import { useIsFocused } from '@react-navigation/native';
+import { recentSpending, type RecentSpending } from '../domain/recentSpending';
+import { recentSpendingDemo } from '../domain/recentSpendingDemo';
+import { Input } from '../../../ui/Input';
+import { parseMonthlyAmount } from '../domain/categoryPlanDraft';
+import { savePlanningBasisOverride } from '../data/livingPlanRepository';
 import {
   completeMoneyOnboarding,
   loadMoneyOnboardingState,
@@ -154,8 +156,9 @@ export function MoneySetupExperience({
 }) {
   const insets = useSafeAreaInsets();
   const { reconcileConnectedActivity, refresh, snapshot, status } = useMoneyData();
-  const focused = useIsFocused();
-  const [firstLookDismissed, setFirstLookDismissed] = useState(false);
+  const [basisDraft, setBasisDraft] = useState('');
+  const [manualBasis, setManualBasis] = useState<number | null>(null);
+  const [demoDetails, setDemoDetails] = useState(false);
   const { capture } = useAnalytics();
   const entitlementIsPro = useEntitlementsStore((state) => state.isPro);
   const isProMember = demoScenario ? true : entitlementIsPro;
@@ -461,13 +464,6 @@ export function MoneySetupExperience({
     advanceTo('target');
   };
 
-  const exploreSpending = () => {
-    if (userId && !demoScenario) void recordMoneyOnboardingCheckpoint(userId, requestedPlace, null);
-    navigation.replace('MoneySummary', {
-      ...(__DEV__ && demoScenario ? { devBudgetState: 'onboarding-sample' as const } : {}),
-    });
-  };
-
   const addInstitution = () => {
     if (getMoneyConnectionDecision(isProMember) === 'offer_pro') {
       openPaywallInterstitial({
@@ -497,6 +493,7 @@ export function MoneySetupExperience({
       } else {
         const client = getSupabaseClient();
         await runBuildPhase(setBuildPhase, 'plan', async () => {
+          if (manualBasis != null) await savePlanningBasisOverride(client, manualBasis);
           await saveLivingPlanPromotionEnabled(client, true);
           await saveLivingTargetIntent(client, acceptedTarget);
         });
@@ -679,34 +676,47 @@ export function MoneySetupExperience({
   }
 
   if (step === 'intent' && assessment && coverageConfidence) {
-    if (__DEV__ && source === 'capability-onboarding' && !demoScenario && !firstLookDismissed) {
-      const finding = buildMoneyFirstLook(snapshot?.transactions ?? [], (snapshot?.accounts ?? []).map(({ id }) => id));
-      return <MoneyFirstLookScreen
-        active={focused}
-        finding={finding}
-        onContinue={() => setFirstLookDismissed(true)}
-        onExplore={leaveSetup}
-        onInspect={() => {
-          if (!finding) return;
-          navigation.navigate('MoneyTransactions', {
-            reviewTransactionIds: finding.transactionIds,
-            monthStart: finding.startDate,
-            monthEnd: finding.endDate,
-            inventoryTitle: 'Your first look',
-          });
-        }}
-      />;
-    }
-    return (
-      <MoneyPlanningIntentScreen
-        assessment={assessment}
-        coverageConfidence={coverageConfidence}
-        onAddInstitution={addInstitution}
-        onChoose={choosePlanningIntent}
-        onClose={leaveSetup}
-        onExploreSpending={exploreSpending}
-      />
-    );
+    const preview = __DEV__ && Boolean(demoScenario);
+    const rows = preview ? recentSpendingDemo : snapshot?.transactions ?? [];
+    const receipt = recentSpending(rows, evidence.accounts.map(account => account.id),
+      preview ? '2026-08-15' : (snapshot?.generatedAt ?? new Date().toISOString()).slice(0, 10));
+    const finding = receipt?.observation;
+    return <MoneyPlanningIntentScreen receipt={receipt} onClose={leaveSetup}
+      details={demoDetails && finding ? rows.filter(row => finding.ids.includes(row.id)).map(row =>
+        row.date + ' · ' + row.merchantName + ' · ' + formatMoney(row.amountCents)).join('\n') : undefined}
+      onInspect={() => {
+        if (!finding || !receipt) return;
+        if (preview) setDemoDetails(!demoDetails);
+        else navigation.navigate('MoneyTransactions', { reviewTransactionIds: finding.ids, monthStart: receipt.start,
+          monthEnd: receipt.end, inventoryTitle: finding.category });
+      }}
+      onContinue={() => {
+        setAssessment({ ...assessment, observedMonthlySpendingCents: receipt?.monthly && receipt.currency === 'USD' ? receipt.amountCents : null });
+        if (assessment.confidence === 'supported') choosePlanningIntent('recommend');
+        else {
+          if (assessment.monthlyIncomeCents) setBasisDraft(String(assessment.monthlyIncomeCents / 100));
+          setPlanningIntent('recommend');
+          advanceTo('target');
+        }
+      }} />;
+  }
+
+  if ((step === 'target' || step === 'assessment') && assessment && !targetGuidance) {
+    return <MoneyScreenFrame title="Set my budget" onPressBack={() => advanceTo('intent')}>
+      <Input label="Monthly income after taxes" keyboardType="decimal-pad" value={basisDraft} onChangeText={setBasisDraft} />
+      {message && <Text>{message}</Text>}
+      <Button onPress={() => {
+        try {
+          const cents = parseMonthlyAmount(basisDraft);
+          if (!cents) throw new Error('Enter a monthly income above zero.');
+          setManualBasis(cents);
+          setAssessment({ ...assessment, monthlyIncomeCents: cents, confidence: 'supported', recommendedLivingPercent: 70 });
+          setPlanningIntent('recommend');
+          setLivingPercent(70);
+          setMessage(null);
+        } catch (error) { setMessage(error instanceof Error ? error.message : 'Enter a monthly income.'); }
+      }}>Continue</Button>
+    </MoneyScreenFrame>;
   }
 
   if ((step === 'target' || step === 'assessment') && assessment && coverageConfidence && planningIntent && targetGuidance) {
@@ -992,23 +1002,16 @@ export function MoneyFocusedPlanBuild({
   );
 }
 
-export function MoneyPlanningIntentScreen({
-  assessment,
-  onAddInstitution,
-  onChoose,
-  onClose,
-  onExploreSpending,
-}: {
-  assessment: MoneyOnboardingAssessment;
-  coverageConfidence: MoneyOnboardingCoverageConfidence;
-  onAddInstitution: () => void;
-  onChoose: (intent: MoneyPlanningIntent) => void;
-  onClose: () => void;
-  onExploreSpending: () => void;
+export function MoneyPlanningIntentScreen({ receipt, details, onInspect, onContinue, onClose }: {
+  receipt: RecentSpending | null; details?: string; onInspect: () => void; onContinue: () => void; onClose: () => void;
 }) {
   const insets = useSafeAreaInsets();
-  const [accountScope, coverageScope] = assessment.evidenceLabel.split(' · ');
-  const connectedAccountScope = accountScope.replace(/^(\d+)\s+/, '$1 connected ');
+  const dateLabel = (date: string) => new Date(date + 'T12:00:00').toLocaleDateString('en-US',
+    { month: 'short', ...(receipt?.monthly ? {} : {day: 'numeric'}), year: 'numeric' });
+  const finding = receipt?.observation;
+  const share = receipt && finding && finding.amountCents <= receipt.amountCents && receipt.amountCents > 0
+    ? Math.round(100 * finding.amountCents / receipt.amountCents) : null;
+  const inspectLabel = details ? 'Hide transactions' : 'See transactions';
   return (
     <View style={styles.resultRoot} testID="moneyOnboarding.intent">
       <View style={[styles.resultChrome, { paddingTop: insets.top + spacing.lg }]}>
@@ -1017,47 +1020,40 @@ export function MoneyPlanningIntentScreen({
           <Icon color={colors.textPrimary} name="close" size={20} />
         </IconButton>
       </View>
-      <ScrollView contentContainerStyle={[styles.goalContent, { paddingBottom: insets.bottom + spacing.xl }]}>
-        <View style={styles.spendingReceipt}>
-          <Text style={styles.spendingReceiptEyebrow} variant="bodySm">YOUR RECENT SPENDING</Text>
-          <Heading variant="xl" style={styles.recentPaceAmount}>
-            {assessment.observedMonthlySpendingCents == null ? '—' : `${formatMoney(assessment.observedMonthlySpendingCents)} a month`}
+      <ScrollView contentContainerStyle={styles.spendingContent}>
+        <View style={styles.spendingHero}>
+          <Text variant="body">Your recent spending</Text>
+          <Heading variant="xl" style={receipt ? styles.spendingAmount : undefined}>
+            {receipt ? formatMoney(receipt.amountCents, receipt.currency) : 'No spending summary yet'}
           </Heading>
-          <Text tone="secondary" style={styles.recentPaceLabel} variant="bodySm">
-            {coverageScope
-              ? `Average from ${coverageScope} across ${connectedAccountScope}`
-              : `Average across ${connectedAccountScope}`}
-          </Text>
+          {receipt && <>
+            {receipt.monthly && <Text tone="secondary">per month</Text>}
+            <Text style={styles.spendingScope} tone="secondary" variant="bodySm">
+              {dateLabel(receipt.start)}–{dateLabel(receipt.end)} · {receipt.accountCount} {receipt.accountCount === 1 ? 'account' : 'accounts'}
+            </Text>
+          </>}
         </View>
-        <Heading variant="lg" style={styles.intentQuestion}>
-          Now that we have a picture of your spending, which of these would you like to prioritize?
-        </Heading>
-        <View style={styles.goalChoices}>
-          <MoneyGoalChoice
-            description="See your spending broken down by category."
-            icon="viewList"
-            label="See where your money is going"
-            onPress={onExploreSpending}
-          />
-          <MoneyGoalChoice
-            description="See realistic changes and how much they could save."
-            icon="trendDown"
-            label="Find ways to save money"
-            onPress={() => onChoose('reduce')}
-          />
-          <MoneyGoalChoice
-            description="Start with suggested categories and monthly amounts."
-            icon="sparkles"
-            label="Get a suggested budget"
-            onPress={() => onChoose('recommend')}
-          />
-        </View>
-        <View style={styles.accountScopeFooter}>
-          <Button accessibilityLabel="Connect more accounts" onPress={onAddInstitution} size="inline" variant="ghost">
-            Connect more accounts
-          </Button>
-        </View>
+        {finding && receipt && <>
+          <Pressable accessibilityRole="button" accessibilityLabel={`${finding.category}, ${formatMoney(finding.amountCents, receipt.currency)} per month. ${inspectLabel}`}
+            onPress={onInspect} style={styles.finding}>
+            <View style={styles.findingHeader}>
+              <Text style={styles.findingCategory}>{finding.category}</Text>
+              <Text>{formatMoney(finding.amountCents, receipt.currency)}/mo</Text>
+              <Icon name="chevronRight" size={16} color={colors.textSecondary} />
+            </View>
+            {share != null && <View style={styles.shareTrack}>
+              <View style={[styles.shareFill, { width: `${share}%` }]} />
+            </View>}
+            <Text tone="secondary" variant="bodySm">
+              {[share != null && (share === 0 ? 'Less than 1%' : share + '%') + ' of spending', finding.accountName].filter(Boolean).join(' · ')}
+            </Text>
+          </Pressable>
+          {details && <Text variant="bodySm">{details}</Text>}
+        </>}
       </ScrollView>
+      <View style={[styles.spendingFooter, { paddingBottom: insets.bottom + spacing.md }]}>
+        <Button fullWidth size="lg" onPress={onContinue}>Set my budget</Button>
+      </View>
     </View>
   );
 }
@@ -1103,7 +1099,7 @@ export function MoneyTargetScreen({
   const goalLabel = planningIntent === 'reduce'
     ? 'Save money'
     : planningIntent === 'current'
-      ? 'Stay near this pace'
+      ? 'Keep my current spending'
       : 'Suggested budget';
   const goalIcon: IconName = planningIntent === 'reduce'
     ? 'trendDown'
@@ -1113,10 +1109,10 @@ export function MoneyTargetScreen({
   const targetHeading = planningIntent === 'reduce' && difference != null && difference < 0
     ? 'A realistic first step'
     : planningIntent === 'current'
-      ? 'Stay near your recent pace'
+      ? 'Keep your current spending'
       : planningIntent === 'recommend'
-        ? 'Kwilt’s starting point'
-        : 'Choose your monthly target';
+        ? 'A budget to start with'
+        : 'Choose your monthly budget';
   const buildActionLabel = `Build a ${formatMoney(selectedPlanCents)} plan`;
   const scopeSuffix = coverageConfidence === 'partial' ? ' in these accounts' : '';
 
@@ -1134,7 +1130,7 @@ export function MoneyTargetScreen({
             <Icon color={colors.textPrimary} name={goalIcon} size={20} />
             <Heading variant="md" style={styles.goalContextLabel}>{goalLabel}</Heading>
           </View>
-          <Button accessibilityLabel="Change planning goal" onPress={onChangeGoal} size="sm" variant="outline">Change</Button>
+          <Button accessibilityLabel="Review recent spending" onPress={onChangeGoal} size="sm" variant="outline">Back</Button>
         </View>
         <Heading variant="xl" style={styles.resultTitle}>{targetHeading}</Heading>
         <View style={styles.planAmountHero}>
@@ -1160,7 +1156,7 @@ export function MoneyTargetScreen({
         )}
         {planningIntent === 'reduce' ? (
           <Text style={styles.followThroughDisclosure} tone="secondary" variant="bodySm">
-            Kwilt will build your budgets and turn this into a goal with two first steps.
+            This creates your budget, a saving goal, and two to-dos.
           </Text>
         ) : null}
         <Button
@@ -1173,7 +1169,7 @@ export function MoneyTargetScreen({
         </Button>
         {showExplanation ? (
           <Text tone="secondary" variant="bodySm" style={styles.targetExplanation}>
-            {selectedLivingPercent}% of {formatMoney(monthlyIncomeCents)} dependable income · {formatMoney(outsidePlanCents)} remains outside the plan
+            {selectedLivingPercent}% of {formatMoney(monthlyIncomeCents)} monthly income · {formatMoney(outsidePlanCents)} not budgeted
           </Text>
         ) : null}
         {message ? <Text accessibilityRole="alert" style={styles.message}>{message}</Text> : null}
@@ -1182,36 +1178,6 @@ export function MoneyTargetScreen({
         <Button fullWidth loading={busy} onPress={onAccept} size="lg" variant="primary">{buildActionLabel}</Button>
       </FullWidthActionDock>
     </View>
-  );
-}
-
-function MoneyGoalChoice({
-  description,
-  icon,
-  label,
-  onPress,
-}: {
-  description: string;
-  icon: IconName;
-  label: string;
-  onPress: () => void;
-}) {
-  return (
-    <Pressable
-      accessibilityLabel={label}
-      accessibilityRole="button"
-      onPress={onPress}
-      style={({ pressed }) => [styles.goalChoiceCard, pressed ? styles.goalChoiceCardPressed : null]}
-    >
-      <View style={styles.goalChoiceIcon}>
-        <Icon color={colors.textPrimary} name={icon} size={22} />
-      </View>
-      <View style={styles.goalChoiceCopy}>
-        <Text style={styles.goalChoiceLabel}>{label}</Text>
-        <Text tone="secondary" variant="bodySm">{description}</Text>
-      </View>
-      <Icon color={colors.textSecondary} name="arrowRight" size={17} />
-    </Pressable>
   );
 }
 
@@ -1250,8 +1216,8 @@ function MoneyDecisionRow({
 }
 
 function formatSpendingDifference(differenceCents: number, scopeSuffix: string): string {
-  if (differenceCents === 0) return `Matches your recent pace${scopeSuffix}`;
-  return `${formatMoney(Math.abs(differenceCents))} ${differenceCents < 0 ? 'below' : 'above'} your recent pace${scopeSuffix}`;
+  if (differenceCents === 0) return `Matches your recent spending${scopeSuffix}`;
+  return `${formatMoney(Math.abs(differenceCents))} ${differenceCents < 0 ? 'less' : 'more'} than your recent spending${scopeSuffix}`;
 }
 
 
@@ -1433,21 +1399,16 @@ const styles = StyleSheet.create({
   resultContent: { alignItems: 'center', gap: spacing.lg, paddingHorizontal: spacing.xl, paddingTop: spacing.lg },
   resultTitle: { maxWidth: 350, textAlign: 'center' },
   resultEvidence: { textAlign: 'center' },
-  goalContent: {
-    flexGrow: 1,
-    paddingHorizontal: spacing.xl,
-    paddingTop: spacing.sm,
-  },
-  spendingReceipt: {
-    backgroundColor: colors.sumi50,
-    borderRadius: radii.card,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.lg,
-    width: '100%',
-  },
-  spendingReceiptEyebrow: { color: colors.textSecondary, fontWeight: '800', letterSpacing: 0.8 },
-  recentPaceAmount: { fontSize: 38, lineHeight: 44, marginTop: spacing.xs },
-  recentPaceLabel: { marginTop: spacing.xs },
+  spendingContent: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: spacing.xl, paddingVertical: spacing.lg, gap: spacing.xl },
+  spendingHero: { gap: spacing.xs },
+  spendingAmount: { fontSize: 60, lineHeight: 68, letterSpacing: -2 },
+  spendingScope: { marginTop: spacing.sm },
+  spendingFooter: { paddingHorizontal: spacing.xl, paddingTop: spacing.md },
+  finding: { borderTopColor: colors.border, borderTopWidth: StyleSheet.hairlineWidth, paddingVertical: spacing.lg, gap: spacing.sm },
+  findingHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  findingCategory: { flex: 1, fontWeight: '700' },
+  shareTrack: { height: 6, backgroundColor: colors.sumi50, borderRadius: radii.pill, overflow: 'hidden' },
+  shareFill: { height: '100%', backgroundColor: colors.accent }, // @kwilt-brand-moment: measured category share of observed spending.
   intentQuestion: { marginTop: spacing.xl, maxWidth: 390 },
   goalChoices: {
     gap: spacing.sm,

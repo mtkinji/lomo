@@ -22,8 +22,11 @@ jest.mock('../../../ui/BottomDrawer', () => {
 });
 const sourceId = '10000000-0000-4000-8000-000000000002';
 const version = '2026-11-01T10:00:00Z';
-function tree() {
-  return <MoneyCategoryDetailScreen {...({ navigation: { getParent: () => undefined, goBack: jest.fn(), navigate: jest.fn() },
+function navigationForCategory(canGoBack = true) {
+  return { getParent: () => undefined, canGoBack: () => canGoBack, goBack: jest.fn(), navigate: jest.fn(), replace: jest.fn() };
+}
+function tree(navigation = navigationForCategory()) {
+  return <MoneyCategoryDetailScreen {...({ navigation,
     route: { key: 'category', name: 'MoneyCategoryDetail', params: { categoryId: 'household' } } } as unknown as Parameters<typeof MoneyCategoryDetailScreen>[0])} />;
 }
 beforeEach(() => {
@@ -37,6 +40,25 @@ beforeEach(() => {
   mockMoney.previewCategoryPlanAmount.mockResolvedValue(null);
   mockMoney.saveCategorySettingsRequest.mockResolvedValue({ outcome: 'confirmed', receipt: {} });
 });
+describe('category detail back navigation', () => {
+  it.each([true, false])('returns to Budget without history when category available is %s', (available) => {
+    if (!available) mockMoney.snapshot = { ...mockMoney.snapshot, categories: [] };
+    const navigation = navigationForCategory(false);
+    const screen = renderWithProviders(tree(navigation));
+    fireEvent.press(screen.getByLabelText(available ? 'Back to budget summary' : 'Go back from Category'));
+    expect(navigation.replace).toHaveBeenCalledWith('MoneySummary');
+    expect(navigation.goBack).not.toHaveBeenCalled();
+  });
+
+  it('returns to the previous screen when history exists', () => {
+    const navigation = navigationForCategory();
+    const screen = renderWithProviders(tree(navigation));
+    fireEvent.press(screen.getByLabelText('Back to budget summary'));
+    expect(navigation.goBack).toHaveBeenCalledTimes(1);
+    expect(navigation.replace).not.toHaveBeenCalled();
+  });
+});
+
 describe('category settings screen save', () => {
   it.each([[50000, '500'], [50025, '500.25']])('edits %s cents without forcing decimals or rounding saved cents', async (cents, value) => {
     mockMoney.snapshot.categories[0].plannedCents = Number(cents);

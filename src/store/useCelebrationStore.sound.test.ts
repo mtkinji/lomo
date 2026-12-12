@@ -88,6 +88,21 @@ describe('completion celebration sound orchestration', () => {
     expect(useCelebrationStore.getState().hasBeenShown('all-done-2026-08-10')).toBe(true);
   });
 
+  it('starts at day one without a repair celebration after a long absence', () => {
+    setStreakState({ currentStreak: 143, lastDate: '2026-06-01' });
+
+    recordShowUpWithCelebration({ baseSound: 'activity' });
+    jest.advanceTimersByTime(500);
+
+    expect(useAppStore.getState()).toMatchObject({
+      lastShowUpDate: '2026-08-10',
+      currentShowUpStreak: 1,
+      currentCoveredShowUpStreak: 1,
+      streakBreakState: { repairedAtMs: null },
+    });
+    expect(useCelebrationStore.getState().activeCelebration).toBeNull();
+  });
+
   it('celebrates the returning action as the streak recovery', () => {
     setStreakState({ currentStreak: 10, lastDate: '2026-08-07' });
     useAppStore.setState({

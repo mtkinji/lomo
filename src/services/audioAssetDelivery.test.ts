@@ -32,7 +32,7 @@ jest.mock('expo-file-system', () => {
     get exists() { return files.has(this.uri); }
     get size() { return files.get(this.uri) ?? 0; }
     delete() { deleteFile(this.uri); }
-    move(destination: MockFile) { moveFile(this.uri, destination.uri); }
+    move(destination: MockFile) { return moveFile(this.uri, destination.uri); }
     static downloadFileAsync = downloadFileAsync;
   }
 
@@ -142,6 +142,17 @@ describe('audio asset delivery', () => {
 
     await Promise.all([cacheAudioAsset('game.story-relay'), cacheAudioAsset('game.story-relay')]);
     expect(fileSystemMock.__downloadFileAsync).toHaveBeenCalledTimes(1);
+  });
+
+  test('rejects and cleans up when publishing the downloaded file fails asynchronously', async () => {
+    const entry = REMOTE_AUDIO_ASSETS['focus.open-road'];
+    const temporaryUri = `${cacheUri(entry.cacheFileName)}.download`;
+    fileSystemMock.__downloadFileAsync.mockImplementationOnce(async () =>
+      downloadedFile(temporaryUri, entry.expectedBytes));
+    fileSystemMock.__moveFile.mockRejectedValueOnce(new Error('move failed'));
+
+    await expect(cacheAudioAsset('focus.open-road')).rejects.toThrow('move failed');
+    expect(fileSystemMock.__files.has(temporaryUri)).toBe(false);
   });
 
   test('rejects and removes a download whose byte size is wrong', async () => {

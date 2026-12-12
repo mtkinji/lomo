@@ -110,7 +110,7 @@ export function GameTimerScreen() {
 
   return (
     <View style={styles.screen}>
-      <LinearGradient colors={['#1B6650', '#0A3B31', '#061F1A']} style={StyleSheet.absoluteFillObject} />
+      <LinearGradient colors={['#1B6650', '#0A3B31', '#061F1A']} style={StyleSheet.absoluteFill} />
       <View pointerEvents="none" style={styles.glowTop} />
       <View pointerEvents="none" style={styles.glowBottom} />
       {isFocused && timer.phase === 'running' ? <RunningWakeLock /> : null}

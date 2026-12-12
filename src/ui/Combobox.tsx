@@ -493,12 +493,12 @@ export function Combobox({
                                     <Text style={styles.recommendedText}>{recommendedLabel}</Text>
                                   ) : null}
                                   <View style={styles.recommendedMark}>
-                                    <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
+                                    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
                                       <LinearGradient
                                         colors={[colors.aiGradientStart, colors.aiGradientEnd]}
                                         start={{ x: 0, y: 0.5 }}
                                         end={{ x: 1, y: 0.5 }}
-                                        style={StyleSheet.absoluteFillObject}
+                                        style={StyleSheet.absoluteFill}
                                       />
                                     </View>
                                     <Icon name="sparkles" size={12} color={colors.aiForeground} />
@@ -643,12 +643,12 @@ export function Combobox({
                                     <Text style={styles.recommendedText}>{recommendedLabel}</Text>
                                   ) : null}
                                   <View style={styles.recommendedMark}>
-                                    <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
+                                    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
                                       <LinearGradient
                                         colors={[colors.aiGradientStart, colors.aiGradientEnd]}
                                         start={{ x: 0, y: 0.5 }}
                                         end={{ x: 1, y: 0.5 }}
-                                        style={StyleSheet.absoluteFillObject}
+                                        style={StyleSheet.absoluteFill}
                                       />
                                     </View>
                                     <Icon name="sparkles" size={12} color={colors.aiForeground} />

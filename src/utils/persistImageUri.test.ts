@@ -17,7 +17,7 @@ jest.mock('expo-file-system', () => {
   class MockFile {
     uri: string;
     constructor(...parts: unknown[]) { this.uri = join(parts); }
-    copy(destination: MockFile) { copyFile(this.uri, destination.uri); }
+    copy(destination: MockFile) { return copyFile(this.uri, destination.uri); }
   }
 
   return {
@@ -63,7 +63,7 @@ describe('persistImageUri', () => {
   });
 
   it('preserves the original URI when copying is unsupported', async () => {
-    fileSystemMock.__copyFile.mockImplementationOnce(() => { throw new Error('unsupported URI'); });
+    fileSystemMock.__copyFile.mockRejectedValueOnce(new Error('unsupported URI'));
     await expect(persistImageUri({
       uri: 'ph://asset-id',
       subdir: 'hero-images',

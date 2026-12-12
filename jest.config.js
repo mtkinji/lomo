@@ -1,3 +1,6 @@
+// In Jest, keep the React Native fetch mock; Expo's default requires a native module.
+process.env.EXPO_PUBLIC_USE_RN_FETCH = '1';
+
 module.exports = {
   preset: 'jest-expo',
   testMatch: ['**/?(*.)+(test).[tj]s?(x)'],

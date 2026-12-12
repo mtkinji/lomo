@@ -1488,6 +1488,13 @@ if userActivity.activityType == CSSearchableItemActionType,
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |build_config|
         build_config.build_settings['DEVELOPMENT_TEAM'] = team_id
+        # Xcode 27 rejects older pod deployment targets, including resource bundles.
+        minimum_ios = podfile_properties['ios.deploymentTarget'] || '16.4'
+        deployment_target = build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+        if deployment_target && deployment_target.match?(/\\A\\d+(\\.\\d+)*\\z/) &&
+           Gem::Version.new(deployment_target) < Gem::Version.new(minimum_ios)
+          build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = minimum_ios
+        end
         if target.respond_to?(:product_type) && target.product_type == 'com.apple.product-type.bundle'
           build_config.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
           build_config.build_settings['CODE_SIGNING_REQUIRED'] = 'NO'
@@ -1595,7 +1602,7 @@ if userActivity.activityType == CSSearchableItemActionType,
 
     // For v1 of widget configuration, we use AppIntentConfiguration which requires iOS 17+.
     // Set the widget extension's deployment target accordingly.
-    const ensureDeploymentTargetForBundleId = (bundleIdentifier, deploymentTarget = '16.0') => {
+    const ensureDeploymentTargetForBundleId = (bundleIdentifier, deploymentTarget = '16.4') => {
       const section = project.pbxXCBuildConfigurationSection?.() || {};
       Object.keys(section).forEach((key) => {
         const cfg = section[key];

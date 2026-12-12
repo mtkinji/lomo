@@ -302,10 +302,18 @@ export function MoneyCategoryDetailScreen({ navigation, route }: NativeStackScre
   };
 
 
+  const returnFromCategory = () => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+      return;
+    }
+    navigation.replace('MoneySummary');
+  };
+
   if (!view || !category) {
     return (
       <AppShell>
-        <PageHeader title="Category" onPressBack={() => navigation.goBack()} />
+        <PageHeader title="Category" onPressBack={returnFromCategory} />
         <View style={styles.unavailable}>
           <Text style={styles.emptyTitle}>{status === 'loading' ? 'Loading category…' : 'This category is unavailable'}</Text>
           <Text style={styles.emptyCopy}>It may have changed since the last successful Money sync.</Text>
@@ -353,7 +361,7 @@ export function MoneyCategoryDetailScreen({ navigation, route }: NativeStackScre
                   <HeaderActionPill
                     accessibilityLabel="Back to budget summary"
                     materialVariant="floatingWhite"
-                    onPress={() => navigation.goBack()}
+                    onPress={returnFromCategory}
                     size={CATEGORY_HEADER_PILL_SIZE}
                   >
                     <Icon name="arrowLeft" size={22} color={colors.textPrimary} />
@@ -383,7 +391,7 @@ export function MoneyCategoryDetailScreen({ navigation, route }: NativeStackScre
                   accessibilityRole="button"
                   accessibilityLabel={`Edit ${category.name} cover`}
                   onPress={() => setCoverDrawerOpen(true)}
-                  style={StyleSheet.absoluteFillObject}
+                  style={StyleSheet.absoluteFill}
                 >
                   <MoneyCategoryCover
                     attributionBottomInset={CATEGORY_MEDIA_GEOMETRY.sheetRadius}

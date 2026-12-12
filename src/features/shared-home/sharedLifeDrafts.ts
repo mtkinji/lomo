@@ -46,7 +46,7 @@ export async function keepHomePhoto(
   const directory = new Directory(Paths.document, "home-drafts", userId);
   directory.create({ idempotent: true, intermediates: true });
   const file = new File(directory, `${id}.jpg`);
-  new File(image.uri).copy(file);
+  await new File(image.uri).copy(file);
   return {
     id,
     uri: file.uri,

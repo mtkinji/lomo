@@ -445,7 +445,7 @@ export function ActivityDetailRefresh(props: any) {
             {...({ locations: [0, 1 - FADE_RAMP_FRACTION, 1] } as any)}
             start={{ x: 0.5, y: 0 }}
             end={{ x: 0.5, y: 1 }}
-            style={StyleSheet.absoluteFillObject}
+            style={StyleSheet.absoluteFill}
           />
         </View>
       ) : null}
@@ -456,7 +456,7 @@ export function ActivityDetailRefresh(props: any) {
             {...({ locations: [0, FADE_RAMP_FRACTION, 1] } as any)}
             start={{ x: 0.5, y: 0 }}
             end={{ x: 0.5, y: 1 }}
-            style={StyleSheet.absoluteFillObject}
+            style={StyleSheet.absoluteFill}
           />
         </View>
       ) : null}
@@ -573,7 +573,7 @@ export function ActivityDetailRefresh(props: any) {
           <Animated.View
             pointerEvents="none"
             style={[
-              StyleSheet.absoluteFillObject,
+              StyleSheet.absoluteFill,
               {
                 backgroundColor: colors.canvas,
                 opacity: headerBgOpacity as any,
@@ -776,7 +776,7 @@ export function ActivityDetailRefresh(props: any) {
                   onPress={() => {
                     onPressEditHeaderImage?.();
                   }}
-                  style={StyleSheet.absoluteFillObject}
+                  style={StyleSheet.absoluteFill}
                 >
                   {heroImageAspectRatio ? (
                     <Image
@@ -787,7 +787,7 @@ export function ActivityDetailRefresh(props: any) {
                       resizeMode="cover"
                     />
                   ) : (
-                    <Image source={heroImageSource} style={StyleSheet.absoluteFillObject} resizeMode="cover" />
+                    <Image source={heroImageSource} style={StyleSheet.absoluteFill} resizeMode="cover" />
                   )}
                 </Pressable>
                 {activity?.heroImageMeta?.source === 'unsplash' &&
@@ -1961,7 +1961,7 @@ const localStyles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
   },
   headerTypePillTint: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     // backgroundColor set at render-time to support light-surface variant.
   },
   headerTypePillContent: {
@@ -1981,7 +1981,7 @@ const localStyles = StyleSheet.create({
     zIndex: 1,
   },
   activityHeroImageClip: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',

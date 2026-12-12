@@ -36,7 +36,7 @@ export async function persistImageUri(params: {
   const destination = new File(targetDir, filename);
 
   try {
-    new File(uri).copy(destination);
+    await new File(uri).copy(destination);
     return destination.uri;
   } catch {
     // If copying fails (e.g. unsupported URI scheme), fall back to original.

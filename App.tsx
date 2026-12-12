@@ -690,7 +690,7 @@ export default function App() {
       <GestureHandlerRootView style={[styles.root, { backgroundColor: colors.pine400 }]}>
         <SafeAreaProvider>
           <BottomSheetModalProvider>
-            <StatusBar style="dark" backgroundColor={colors.pine400} />
+            <StatusBar style="dark" />
             {/* Preload the Kwilt logo asset without impacting layout to avoid
                 a visible "hairline" at the top of launch surfaces. */}
             <Logo size={1} style={styles.logoPreload} />

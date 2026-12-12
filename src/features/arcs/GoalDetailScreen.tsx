@@ -2691,7 +2691,7 @@ export function GoalDetailScreen() {
                 >
                     <View style={styles.heroFullBleedWrapper}>
                       <TouchableOpacity
-                        style={StyleSheet.absoluteFillObject}
+                        style={StyleSheet.absoluteFill}
                         onPress={() => setThumbnailSheetVisible(true)}
                         accessibilityRole="button"
                         accessibilityLabel="Edit Goal banner"
@@ -5059,7 +5059,7 @@ const styles = StyleSheet.create({
     marginVertical: 0,
   },
   forceEditOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   goalThumbnailWrapper: {
     // Slightly smaller than the Arc thumbnail in the list so the title has

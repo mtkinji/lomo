@@ -1,7 +1,7 @@
 import { Arc, GoalDraft, type AgeRange, type ActivityDifficulty, type ActivityRepeatRule, type ActivityType } from '../domain/types';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
-import * as Calendar from 'expo-calendar';
+import * as Calendar from 'expo-calendar/legacy';
 import { Platform } from 'react-native';
 import { fetch as expoFetch } from 'expo/fetch';
 import { getFocusAreaLabel } from '../domain/focusAreas';

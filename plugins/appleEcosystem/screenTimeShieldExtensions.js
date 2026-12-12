@@ -905,7 +905,7 @@ function setBuildSettings(project, targetBundleId, entitlementsRel, config) {
     if (prodBundle !== targetBundleId) return;
     buildSettings.CODE_SIGN_ENTITLEMENTS = `"${entitlementsRel}"`;
     buildSettings.CURRENT_PROJECT_VERSION = `"${buildNumber}"`;
-    buildSettings.IPHONEOS_DEPLOYMENT_TARGET = '"16.0"';
+    buildSettings.IPHONEOS_DEPLOYMENT_TARGET = '"16.4"';
     buildSettings.MARKETING_VERSION = `"${version}"`;
     buildSettings.SWIFT_VERSION = buildSettings.SWIFT_VERSION || '"5.0"';
     cfg.buildSettings = buildSettings;

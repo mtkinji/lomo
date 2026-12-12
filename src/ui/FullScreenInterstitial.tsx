@@ -294,7 +294,7 @@ export function FullScreenInterstitial({
 
 const styles = StyleSheet.create({
   overlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     justifyContent: 'center',
     alignItems: 'stretch',
     paddingHorizontal: 0,

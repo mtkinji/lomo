@@ -116,7 +116,7 @@ export function KrogerStoreFinder({
     <View style={styles.storeFinder}>
       <MapView
         testID="store-finder-map"
-        style={StyleSheet.absoluteFillObject}
+        style={StyleSheet.absoluteFill}
         region={regionForStores(locations, mapCenter)}
         showsUserLocation={showsUserLocation}
         showsMyLocationButton={false}

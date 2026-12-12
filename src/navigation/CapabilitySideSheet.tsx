@@ -198,12 +198,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.canvas,
   },
   menuUnderlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     right: undefined,
     backgroundColor: colors.canvas,
   },
   motionLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   ambientShadow: {
     flex: 1,

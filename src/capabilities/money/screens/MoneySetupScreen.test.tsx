@@ -317,43 +317,19 @@ describe('MoneyAnalysisStatus', () => {
 describe('Money planning decisions', () => {
   const assessment = buildMoneyOnboardingAssessment(MONEY_ONBOARDING_DEMO_EVIDENCE);
 
-  it('turns the analysis result into three guided value offers without a second confirmation action', () => {
-    const onAddInstitution = jest.fn();
-    const onChoose = jest.fn();
-    const onExploreSpending = jest.fn();
-    const screen = renderWithProviders(
-      <MoneyPlanningIntentScreen
-        assessment={assessment}
-        coverageConfidence="complete"
-        onAddInstitution={onAddInstitution}
-        onChoose={onChoose}
-        onClose={jest.fn()}
-        onExploreSpending={onExploreSpending}
-      />,
-    );
-
-    expect(screen.getByText('YOUR RECENT SPENDING')).toBeTruthy();
-    expect(screen.getByText('$6,380 a month')).toBeTruthy();
-    expect(screen.getByText('Average from May–July 2026 across 3 connected Chase accounts')).toBeTruthy();
-    expect(screen.queryByText('$9,500')).toBeNull();
-    expect(screen.getByRole('header', {
-      name: 'Now that we have a picture of your spending, which of these would you like to prioritize?',
-    })).toBeTruthy();
-    expect(screen.queryByText("Here's how Kwilt can help")).toBeNull();
-    expect(screen.getByText('See your spending broken down by category.')).toBeTruthy();
-    expect(screen.getByText('See realistic changes and how much they could save.')).toBeTruthy();
-    expect(screen.getByText('Start with suggested categories and monthly amounts.')).toBeTruthy();
-    expect(screen.getAllByRole('button')).toHaveLength(5);
-    expect(screen.queryByTestId('moneyOnboarding.intent.actionDock')).toBeNull();
-
-    fireEvent.press(screen.getByRole('button', { name: 'See where your money is going' }));
-    expect(onExploreSpending).toHaveBeenCalledTimes(1);
-    fireEvent.press(screen.getByRole('button', { name: 'Find ways to save money' }));
-    expect(onChoose).toHaveBeenCalledWith('reduce');
-    fireEvent.press(screen.getByRole('button', { name: 'Get a suggested budget' }));
-    expect(onChoose).toHaveBeenCalledWith('recommend');
-    fireEvent.press(screen.getByRole('button', { name: 'Connect more accounts' }));
-    expect(onAddInstitution).toHaveBeenCalledTimes(1);
+  it('opens supporting transactions independently of continuing to the budget editor', () => {
+    const onContinue = jest.fn();
+    const onInspect = jest.fn();
+    const screen = renderWithProviders(<MoneyPlanningIntentScreen receipt={{
+      amountCents: 638000, currency: 'USD', monthly: true, start: '2026-05-01', end: '2026-07-31', accountCount: 2,
+      observation: { category: 'Groceries', amountCents: 82000, ids: ['a'] },
+    }} onContinue={onContinue} onInspect={onInspect} onClose={jest.fn()} />);
+    expect(screen.getByText('$6,380')).toBeTruthy();
+    fireEvent.press(screen.getByRole('button', { name: /See transactions/ }));
+    expect(onInspect).toHaveBeenCalledTimes(1);
+    expect(onContinue).not.toHaveBeenCalled();
+    fireEvent.press(screen.getByText('Set my budget'));
+    expect(onContinue).toHaveBeenCalledTimes(1);
   });
 
   it('shows one synchronized percent and dollar target with spending context', () => {
@@ -382,22 +358,22 @@ describe('Money planning decisions', () => {
     expect(screen.queryByText('KWILT’S RECOMMENDATION')).toBeNull();
     expect(screen.getByText('$6,175')).toBeTruthy();
     expect(screen.getByText('per month')).toBeTruthy();
-    expect(screen.getByText('$205 below your recent pace')).toBeTruthy();
+    expect(screen.getByText('$205 less than your recent spending')).toBeTruthy();
     expect(screen.getByText('$4,780 committed · $1,395 flexible')).toBeTruthy();
-    expect(screen.getByText('Kwilt will build your budgets and turn this into a goal with two first steps.')).toBeTruthy();
+    expect(screen.getByText('This creates your budget, a saving goal, and two to-dos.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Build a $6,175 plan' })).toBeTruthy();
     expect(screen.getByLabelText('Recent $6,380')).toBeTruthy();
     expect(screen.queryByText('65%')).toBeNull();
-    expect(screen.queryByText('65% of $9,500 dependable income · $3,325 remains outside the plan')).toBeNull();
+    expect(screen.queryByText('65% of $9,500 monthly income · $3,325 not budgeted')).toBeNull();
     expect(screen.getByRole('button', { name: 'How we got this' })).toBeTruthy();
     expect(screen.queryByText('Committed')).toBeNull();
     expect(screen.queryByText('Flexible')).toBeNull();
 
-    fireEvent.press(screen.getByRole('button', { name: 'Change planning goal' }));
+    fireEvent.press(screen.getByRole('button', { name: 'Review recent spending' }));
     expect(onChangeGoal).toHaveBeenCalledTimes(1);
 
     fireEvent.press(screen.getByRole('button', { name: 'How we got this' }));
-    expect(screen.getByText('65% of $9,500 dependable income · $3,325 remains outside the plan')).toBeTruthy();
+    expect(screen.getByText('65% of $9,500 monthly income · $3,325 not budgeted')).toBeTruthy();
   });
 
   it('labels incomplete coverage as a starting point rather than a recommendation', () => {
@@ -419,7 +395,7 @@ describe('Money planning decisions', () => {
       />,
     );
 
-    expect(screen.getByText('$270 above your recent pace in these accounts')).toBeTruthy();
+    expect(screen.getByText('$270 more than your recent spending in these accounts')).toBeTruthy();
     expect(screen.getByRole('header', { name: 'Suggested budget' })).toBeTruthy();
     expect(screen.queryByText('Your choice: Choose for me')).toBeNull();
     expect(screen.queryByText('KWILT’S RECOMMENDATION')).toBeNull();

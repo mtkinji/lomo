@@ -3189,15 +3189,13 @@ export const useAppStore = create<AppState>()(
                     graceDaysUsed: graceDaysUsed,
                   };
                 } else {
-                  // The action that brings the user back is the recovery step. Because streak
-                  // breaks are only discovered when recordShowUp runs, opening a repair window
-                  // here would ask for an action the user has already completed.
                   nextGrace = { ...nextGrace, graceDaysUsed: 0 };
-                  if (breakState.brokenAtDateKey) {
-                    // Respect an expired repair state created by an older app version.
-                    nextStreak = 1;
-                    nextCoveredStreak = 1;
-                  } else if (prevStreak > 0) {
+                  // Grace cannot bridge this gap. Start the repair clock when the first
+                  // missed local day ended, even if the app only discovers the gap today.
+                  const missedDayEnded = new Date(startOfPrev);
+                  missedDayEnded.setDate(missedDayEnded.getDate() + 2);
+                  const repairUntilMs = missedDayEnded.getTime() + REPAIR_WINDOW_MS;
+                  if (!breakState.brokenAtDateKey && prevStreak > 0 && nowDate.getTime() < repairUntilMs) {
                     nextStreak = prevStreak + 1;
                     nextCoveredStreak = prevCoveredStreak + 1;
                     nextBreakState = {

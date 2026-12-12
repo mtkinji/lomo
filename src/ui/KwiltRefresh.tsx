@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
     height: REFRESH_REVEAL_HEIGHT,
   },
   layer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },

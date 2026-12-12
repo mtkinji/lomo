@@ -974,7 +974,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   arcHeroTopoLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1010,7 +1010,7 @@ const styles = StyleSheet.create({
     opacity: 0,
   },
   arcHeroMosaicLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     padding: spacing.sm,
     justifyContent: 'space-between',
   },

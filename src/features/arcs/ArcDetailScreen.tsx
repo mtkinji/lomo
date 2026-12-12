@@ -1673,7 +1673,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   arcHeroTopoLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1707,7 +1707,7 @@ const styles = StyleSheet.create({
     opacity: 0,
   },
   arcHeroMosaicLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     padding: spacing.xs,
     justifyContent: 'space-between',
   },
@@ -1812,7 +1812,7 @@ const styles = StyleSheet.create({
     borderColor: colors.accent,
   },
   inlineEditOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   objectTypeRow: {
     flexDirection: 'row',
@@ -2169,7 +2169,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   goalsPrimaryButtonRing: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     borderRadius: 12,
     borderWidth: 2,
     borderColor: colors.accent,
@@ -2201,7 +2201,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   goalsEmptyImage: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   errorText: {
     ...typography.bodySm,

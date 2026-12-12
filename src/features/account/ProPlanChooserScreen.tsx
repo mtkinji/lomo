@@ -431,7 +431,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   planRowSelectionRing: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     borderRadius: 16,
     borderColor: colors.accent, // @kwilt-brand-moment: the selected paid plan needs one calm, unmistakable state.
     borderWidth: 2,
