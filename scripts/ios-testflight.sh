@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Verify the release candidate, build iOS (EAS), and automatically submit the
-# resulting .ipa to TestFlight.
+# Verify the release candidate, then submit it with EAS or local Xcode.
 # Requirements:
 # - `EXPO_TOKEN` set (recommended for CI) OR `eas login` already done locally.
 # - App Store Connect auth configured for EAS Submit (recommended: ASC API key).
@@ -15,6 +14,12 @@ verified_head=$(git rev-parse HEAD)
 # An explicit earlier release base can widen this range.
 verification_base="${KWILT_VERIFY_BASE:-HEAD^1}"
 testflight_profile="${KWILT_TESTFLIGHT_PROFILE:-testflight-widgets}"
+
+case "${1:-}" in
+  "") ;;
+  --local) [[ "$testflight_profile" = testflight-widgets ]] || { echo "Local releases use testflight-widgets" >&2; exit 2; } ;;
+  *) echo "Usage: ios-testflight.sh [--local]" >&2; exit 2 ;;
+esac
 
 case "$testflight_profile" in
   testflight|testflight-widgets) ;;
@@ -31,7 +36,11 @@ echo "[kwilt] Running the complete Jest coverage suite…"
 npm run test:ci
 
 echo "[kwilt] Checking the release target Budget backend…"
-npm run money:verify-backend -- --profile "$testflight_profile"
+if [[ "${1:-}" = --local && -z "${SUPABASE_ACCESS_TOKEN:-}" ]]; then
+  node "$script_dir/ios-local/verify-backend.mjs" "$verified_head"
+else
+  npm run money:verify-backend -- --profile "$testflight_profile"
+fi
 
 # Recheck after verification so main movement or local edits cannot change the candidate.
 if [[ "$(git rev-parse HEAD)" != "$verified_head" ]]; then
@@ -39,6 +48,10 @@ if [[ "$(git rev-parse HEAD)" != "$verified_head" ]]; then
   exit 2
 fi
 bash "$script_dir/ios-testflight-main.sh"
+
+if [[ "${1:-}" = --local ]]; then
+  exec node "$script_dir/ios-local/release.mjs" "$verified_head"
+fi
 
 echo "[kwilt] Building iOS (${testflight_profile}) + auto-submitting to TestFlight…"
 npx eas-cli@22.0.0 build \

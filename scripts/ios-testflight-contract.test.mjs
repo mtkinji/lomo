@@ -222,3 +222,23 @@ for (const [widgets, screenTime] of [[1, 1], [1, 0], [0, 1], [0, 0]]) {
     }
   });
 }
+
+test('local TestFlight verifies the candidate and backend before using Xcode without EAS', () => {
+  const binDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kwilt-local-release-'));
+  const commandLog = path.join(binDir, 'commands.log');
+  try {
+    installGitStub(binDir);
+    for (const command of ['npm', 'npx', 'node']) {
+      fs.writeFileSync(path.join(binDir, command), '#!/usr/bin/env bash\necho "$0 $*" >> "$KWILT_TESTFLIGHT_COMMAND_LOG"\n');
+      fs.chmodSync(path.join(binDir, command), 0o755);
+    }
+    const result = spawnSync('bash', [fileURLToPath(new URL('./ios-testflight.sh', import.meta.url)), '--local'], {
+      encoding: 'utf8', env: { ...process.env, SUPABASE_ACCESS_TOKEN: '', PATH: binDir + ':' + process.env.PATH,
+        KWILT_TESTFLIGHT_COMMAND_LOG: commandLog },
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const commands = fs.readFileSync(commandLog, 'utf8');
+    assert.match(commands, /verify:changed[\s\S]*test:ci[\s\S]*ios-local\/verify-backend.mjs candidate[\s\S]*ios-local\/release.mjs candidate/);
+    assert.doesNotMatch(commands, /eas-cli/);
+  } finally { fs.rmSync(binDir, { recursive: true, force: true }); }
+});

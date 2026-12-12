@@ -20,6 +20,7 @@
     "ios:submit:production": "eas submit --platform ios --profile production --non-interactive",
     "money:verify-backend": "node scripts/money/backend-contract.mjs",
     "ios:testflight": "bash scripts/ios-testflight.sh",
+    "ios:testflight:local": "bash scripts/ios-testflight.sh --local",
     "ios:testflight:no-widgets": "KWILT_TESTFLIGHT_PROFILE=testflight bash scripts/ios-testflight.sh",
     "lint": "tsc --noEmit",
     "lint:tests": "tsc --noEmit --project tsconfig.test.json",
