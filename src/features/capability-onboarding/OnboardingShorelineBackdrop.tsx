@@ -50,8 +50,8 @@ function ShorelineVideo({ active, onFailure }: { active: boolean; onFailure: () 
 }
 
 const styles = StyleSheet.create({
-  media: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
+  media: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
   waiting: { opacity: 0 },
   // A constant neutral veil keeps Sumi readable even over the darkest wave frame.
-  scrim: { ...StyleSheet.absoluteFillObject, backgroundColor: colors.parchment, opacity: 0.82 },
+  scrim: { ...StyleSheet.absoluteFill, backgroundColor: colors.parchment, opacity: 0.82 },
 });

@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
     aspectRatio: 96 / 104,
   },
   face: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   eye: {
     position: 'absolute',

@@ -605,7 +605,7 @@ export function ActionDock({
             <BlurView
               intensity={floatingControl.material.intensity}
               tint={floatingControl.material.tint}
-              style={StyleSheet.absoluteFillObject}
+              style={StyleSheet.absoluteFill}
             />
             <View pointerEvents="none" style={styles.dockTint} />
             {hasLeftContent ? (
@@ -673,14 +673,14 @@ export function ActionDock({
                 <BlurView
                   intensity={floatingControl.material.intensity}
                   tint={floatingControl.material.tint}
-                  style={StyleSheet.absoluteFillObject}
+                  style={StyleSheet.absoluteFill}
                 />
                 <View pointerEvents="none" style={styles.dockTint} />
                 {effectiveBgColor ? (
                   <AnimatedView
                     pointerEvents="none"
                     style={[
-                      StyleSheet.absoluteFillObject,
+                      StyleSheet.absoluteFill,
                       { backgroundColor: effectiveBgColor },
                       animatedBgStyle as any,
                     ]}
@@ -797,7 +797,7 @@ const styles = StyleSheet.create({
     minHeight: RIGHT_ITEM_SIZE,
   },
   dockTint: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: floatingControl.material.overlayColor,
   },
   row: {
@@ -831,7 +831,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   rightRing: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   rightThinkingHalo: {
     position: 'absolute',
@@ -858,7 +858,7 @@ const styles = StyleSheet.create({
     borderRadius: THINKING_DOT_SIZE / 2,
   },
   rightCenterOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },

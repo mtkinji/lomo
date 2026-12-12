@@ -68,7 +68,7 @@ export function cacheAudioAsset(id: RemoteAudioAssetId): Promise<string> {
       if (destination.exists) {
         try { destination.delete(); } catch { /* best-effort */ }
       }
-      downloaded.move(destination);
+      await downloaded.move(destination);
       return destination.uri;
     } catch (error) {
       if (temporary.exists) {

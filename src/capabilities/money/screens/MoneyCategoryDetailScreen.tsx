@@ -391,7 +391,7 @@ export function MoneyCategoryDetailScreen({ navigation, route }: NativeStackScre
                   accessibilityRole="button"
                   accessibilityLabel={`Edit ${category.name} cover`}
                   onPress={() => setCoverDrawerOpen(true)}
-                  style={StyleSheet.absoluteFillObject}
+                  style={StyleSheet.absoluteFill}
                 >
                   <MoneyCategoryCover
                     attributionBottomInset={CATEGORY_MEDIA_GEOMETRY.sheetRadius}

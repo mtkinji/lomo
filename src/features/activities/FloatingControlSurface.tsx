@@ -61,7 +61,7 @@ export function FloatingControlSurface({
         testID={testID ? `${testID}.contactShadow` : undefined}
         pointerEvents="none"
         style={[
-          StyleSheet.absoluteFillObject,
+          StyleSheet.absoluteFill,
           variant === 'floating' ? styles.contactShadow : styles.embeddedContactShadow,
           { borderRadius, opacity: contactShadowOpacity },
         ]}

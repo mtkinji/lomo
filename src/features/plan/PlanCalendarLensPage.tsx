@@ -1064,7 +1064,7 @@ const styles = StyleSheet.create({
     borderLeftColor: colors.border,
   },
   eventsColumnPressTarget: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     zIndex: 1,
   },
   eventsColumnMeasure: {

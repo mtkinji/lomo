@@ -221,12 +221,12 @@ export const Button = forwardRef<React.ElementRef<typeof Pressable>, Props>(func
       ]}
     >
       {variant === 'ai' ? (
-        <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
+        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
           <LinearGradient
             colors={[colors.aiGradientStart, colors.aiGradientEnd]}
             start={{ x: 0, y: 0.5 }}
             end={{ x: 1, y: 0.5 }}
-            style={StyleSheet.absoluteFillObject}
+            style={StyleSheet.absoluteFill}
           />
         </View>
       ) : null}

@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   heroOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -389,7 +389,7 @@ const styles = StyleSheet.create({
     color: colors.gray600,
   },
   mosaicLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     padding: spacing.xs,
     justifyContent: 'space-between',
   },

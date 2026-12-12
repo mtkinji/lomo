@@ -147,7 +147,7 @@ const ghostStrong = 'rgba(231, 229, 228, 0.92)';
 
 const styles = StyleSheet.create({
   overlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: colors.canvas,
     zIndex: 900,
     paddingHorizontal: spacing.sm,

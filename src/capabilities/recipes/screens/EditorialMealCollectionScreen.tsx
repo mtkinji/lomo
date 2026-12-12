@@ -238,8 +238,8 @@ export function EditorialMealCollectionScreen({ navigation, route }: Props) {
 const styles = StyleSheet.create({
   content: { paddingBottom: spacing.xl, gap: spacing.xl },
   hero: { minHeight: 430, justifyContent: 'flex-end', overflow: 'hidden', backgroundColor: colors.sumi900 },
-  heroArtwork: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
-  heroScrim: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(28,26,25,0.48)' },
+  heroArtwork: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
+  heroScrim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(28,26,25,0.48)' },
   heroCopy: { padding: spacing.lg, gap: spacing.sm },
   heroEyebrow: { color: colors.primaryForeground, letterSpacing: 1.1 },
   heroTitle: { color: colors.primaryForeground },

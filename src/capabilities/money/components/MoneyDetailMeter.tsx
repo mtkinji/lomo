@@ -517,7 +517,7 @@ const styles = StyleSheet.create({
   monthMeta: { color: colors.textSecondary, fontFamily: fonts.regular, fontSize: 10, lineHeight: 14 },
   chart: { height: 184, overflow: 'hidden' },
   historicalLabel: { position: 'absolute', top: 0, left: spacing.sm, color: colors.gray500, fontFamily: fonts.medium, fontSize: 10, lineHeight: 14, fontWeight: '500' },
-  chartScrubLayer: { ...StyleSheet.absoluteFillObject },
+  chartScrubLayer: { ...StyleSheet.absoluteFill },
   chartTooltip: { position: 'absolute', width: 132, gap: 1, borderWidth: 1, borderColor: colors.cardBorder, borderRadius: 10, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, backgroundColor: colors.card },
   chartTooltipDate: { color: colors.textSecondary, fontFamily: fonts.medium, fontSize: 10, lineHeight: 14, fontWeight: '500' },
   chartTooltipValue: { color: colors.textPrimary, fontFamily: fonts.semibold, fontSize: 11, lineHeight: 15, fontWeight: '600' },

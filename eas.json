@@ -116,6 +116,10 @@
     },
     "testflight-widgets": {
       "extends": "production-widgets",
+      "node": "22.23.2",
+      "ios": {
+        "image": "macos-tahoe-26.4-xcode-26.4"
+      },
       "env": {
         "KWILT_APP_ENV": "test",
         "POSTHOG_ENABLED": "true",

@@ -604,12 +604,12 @@ export const styles = StyleSheet.create({
     marginTop: spacing.sm,
   },
   viewEditorOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     justifyContent: 'center',
     alignItems: 'center',
   },
   viewEditorBackdrop: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(15, 23, 42, 0.35)',
   },
   viewEditorCard: {

@@ -3,8 +3,9 @@ import path from 'node:path';
 
 describe('Focus orientation native contract', () => {
   it('lets an active Expo orientation lock override nested react-native-screens masks', () => {
+    const { version } = require('expo-screen-orientation/package.json') as { version: string };
     const patch = fs.readFileSync(
-      path.resolve(process.cwd(), 'patches/expo-screen-orientation+55.0.18.patch'),
+      path.resolve(process.cwd(), `patches/expo-screen-orientation+${version}.patch`),
       'utf8',
     );
     const addedLines = patch

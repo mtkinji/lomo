@@ -767,7 +767,7 @@ export function ExploreMapScreen() {
           testID="explore.topControls"
           pointerEvents="box-none"
           style={{
-            ...StyleSheet.absoluteFillObject,
+            ...StyleSheet.absoluteFill,
             opacity: controlsProgress,
             transform: [{
               translateY: controlsProgress.interpolate({ inputRange: [0, 1], outputRange: [-28, 0] }),
@@ -810,7 +810,7 @@ export function ExploreMapScreen() {
                       pointerEvents="none"
                       intensity={floatingControl.material.intensity}
                       tint={floatingControl.material.tint}
-                      style={StyleSheet.absoluteFillObject}
+                      style={StyleSheet.absoluteFill}
                     >
                       <View pointerEvents="none" style={styles.floatingControlTint} />
                     </BlurView>
@@ -928,7 +928,7 @@ export function ExploreMapScreen() {
               pointerEvents="none"
               intensity={floatingControl.material.intensity}
               tint={floatingControl.material.tint}
-              style={StyleSheet.absoluteFillObject}
+              style={StyleSheet.absoluteFill}
             />
             <View pointerEvents="none" style={styles.floatingControlTint} />
             <Pressable
@@ -985,7 +985,7 @@ export function ExploreMapScreen() {
                   pointerEvents="none"
                   intensity={floatingControl.material.intensity}
                   tint={floatingControl.material.tint}
-                  style={StyleSheet.absoluteFillObject}
+                  style={StyleSheet.absoluteFill}
                 />
                 <View pointerEvents="none" style={styles.floatingControlTint} />
                 <Icon name="pin" size={20} color={colors.textPrimary} />
@@ -1414,7 +1414,7 @@ const styles = StyleSheet.create({
   menuDiscoveryDot: { position: 'absolute', top: -2, right: -3 },
   pressed: { opacity: 0.8, transform: [{ scale: 0.98 }] },
   onboardingStage: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     justifyContent: 'space-between',
     paddingHorizontal: spacing.xl,
   },
@@ -1520,7 +1520,7 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 3 },
   },
-  floatingControlTint: { ...StyleSheet.absoluteFillObject, backgroundColor: floatingControl.material.overlayColor },
+  floatingControlTint: { ...StyleSheet.absoluteFill, backgroundColor: floatingControl.material.overlayColor },
   placeSearchLabel: { ...typography.bodySm, flex: 1, color: colors.textPrimary },
   startPathAction: {
     height: RESTING_COMPOSER_HEIGHT_PX,

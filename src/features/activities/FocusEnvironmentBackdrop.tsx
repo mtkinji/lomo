@@ -84,7 +84,7 @@ export function FocusEnvironmentBackdrop({
 
 const styles = StyleSheet.create({
   media: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     width: '100%',
     height: '100%',
   },
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     opacity: 0,
   },
   scrim: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(18, 24, 20, 0.28)',
   },
 });

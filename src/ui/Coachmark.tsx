@@ -464,7 +464,7 @@ export function Coachmark({
       <View testID="coachmark-overlay" style={styles.overlay} pointerEvents="box-none">
         {/* Visual-only scrim (doesn't block taps). */}
         {spotlight === 'hole' && spotlightRect ? (
-          <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
+          <View pointerEvents="none" style={StyleSheet.absoluteFill}>
             <Svg width="100%" height="100%">
               <Defs>
                 <Mask id="coachmarkMask">
@@ -496,7 +496,7 @@ export function Coachmark({
           <View
             pointerEvents="none"
             style={[
-              StyleSheet.absoluteFillObject,
+              StyleSheet.absoluteFill,
               { backgroundColor: scrim.color, opacity: scrim.maxOpacity },
             ]}
           />
@@ -625,7 +625,7 @@ export function Coachmark({
 
 const styles = StyleSheet.create({
   overlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     // Coachmarks may teach controls hosted inside an inline BottomDrawer, whose
     // overlay level is 2000. Keep the teaching layer above the surface it targets.
     zIndex: 3000,

@@ -93,7 +93,7 @@ export function WinCelebration({ celebration, onComplete }: Props) {
 }
 
 const styles = StyleSheet.create({
-  overlay: { ...StyleSheet.absoluteFillObject, zIndex: 20, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  overlay: { ...StyleSheet.absoluteFill, zIndex: 20, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   confetti: { position: 'absolute', top: 0, width: 10, height: 18, borderRadius: 3 },
   card: { width: '84%', maxWidth: 360, alignItems: 'center', paddingHorizontal: 22, paddingVertical: 24, borderRadius: gamesTheme.radius.lg, backgroundColor: gamesTheme.colors.turmeric, borderWidth: 3, borderColor: gamesTheme.colors.ink, shadowColor: '#000', shadowOffset: { width: 0, height: 12 }, shadowOpacity: 0.28, shadowRadius: 20 },
   eyebrow: { fontFamily: gamesTheme.type.utility, fontSize: 11, letterSpacing: 2, color: 'rgba(32,29,24,0.62)' },

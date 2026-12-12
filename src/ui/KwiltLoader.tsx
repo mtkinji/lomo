@@ -366,7 +366,7 @@ const styles = StyleSheet.create({
     transformOrigin: 'top left',
   },
   layer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },

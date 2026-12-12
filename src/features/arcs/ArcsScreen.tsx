@@ -410,10 +410,10 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   arcThumbnailGradient: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   arcTopoLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -447,7 +447,7 @@ const styles = StyleSheet.create({
     opacity: 0,
   },
   arcMosaicLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     padding: spacing.xs,
     justifyContent: 'space-between',
   },

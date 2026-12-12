@@ -1520,11 +1520,11 @@ export function GoalCoachDrawer({
                       draft.heroImageMeta.unsplashLink ? (
                         <View pointerEvents="box-none" style={styles.manualHeroAttributionOverlay}>
                           <View style={styles.manualHeroAttributionPill}>
-                            <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
+                            <View pointerEvents="none" style={StyleSheet.absoluteFill}>
                               <BlurView
                                 intensity={blurs.headerAction.intensity}
                                 tint={blurs.headerAction.tint}
-                                style={StyleSheet.absoluteFillObject}
+                                style={StyleSheet.absoluteFill}
                               />
                               <View style={styles.manualHeroAttributionTint} />
                             </View>
@@ -2175,7 +2175,7 @@ const styles = StyleSheet.create({
     borderColor: blurs.headerAction.borderColor,
   },
   manualHeroAttributionTint: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: blurs.headerAction.overlayColor,
   },
   manualHeroAttributionText: {
@@ -2196,7 +2196,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   goalThumbnailTopoLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -2230,7 +2230,7 @@ const styles = StyleSheet.create({
     opacity: 0,
   },
   goalThumbnailMosaicLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     padding: spacing.xs,
     justifyContent: 'space-between',
   },
@@ -2249,7 +2249,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   goalThumbnailContourLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -2257,10 +2257,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 999,
     borderColor: 'rgba(15,23,42,0.2)',
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   goalThumbnailPixelLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     padding: spacing.xs,
     justifyContent: 'space-between',
   },

@@ -123,7 +123,7 @@ function DropdownMenuContent({
     Math.max(styles.contentSurface.minWidth ?? 0, windowWidth - MENU_SIDE_GUTTER_PX * 2),
   );
 
-  const resolvedOverlayStyle = StyleSheet.flatten([StyleSheet.absoluteFillObject, overlayStyle]) as any;
+  const resolvedOverlayStyle = StyleSheet.flatten([StyleSheet.absoluteFill, overlayStyle]) as any;
   return (
     <DropdownMenuPrimitive.Portal hostName={portalHost}>
       <FullWindowOverlay>
@@ -131,7 +131,7 @@ function DropdownMenuContent({
           style={resolvedOverlayStyle}
         >
           <NativeOnlyAnimatedView
-            style={StyleSheet.absoluteFillObject}
+            style={StyleSheet.absoluteFill}
             pointerEvents="box-none"
             entering={motion.menu.entering}
             exiting={motion.menu.exiting}

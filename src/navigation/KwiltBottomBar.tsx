@@ -351,7 +351,7 @@ export function KwiltBottomBar({ state, descriptors, navigation }: BottomTabBarP
             {...({ locations: [0, FADE_RAMP_FRACTION, 1] } as any)}
             start={{ x: 0.5, y: 0 }}
             end={{ x: 0.5, y: 1 }}
-            style={StyleSheet.absoluteFillObject}
+            style={StyleSheet.absoluteFill}
           />
         </Animated.View>
       ) : null}

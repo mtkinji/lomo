@@ -309,7 +309,7 @@ export function SignInInterstitial({ onSetUpChildDevice, onSignInComplete }: Sig
     });
   };
 
-  const backgroundStyle = StyleSheet.absoluteFillObject;
+  const backgroundStyle = StyleSheet.absoluteFill;
   const dx = Math.max(8, Math.min(22, Math.round(windowWidth * 0.04)));
   const dy = Math.max(8, Math.min(24, Math.round(windowHeight * 0.03)));
   // Scale must be large enough that translated edges never reveal the background.
@@ -349,7 +349,7 @@ export function SignInInterstitial({ onSetUpChildDevice, onSignInComplete }: Sig
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>
         <BottomSheetModalProvider>
-          <StatusBar style="light" backgroundColor="rgba(0,0,0,0)" />
+          <StatusBar style="light" />
           <View style={[styles.container, { backgroundColor: colors.pine900 }]}>
             <View pointerEvents="none" style={styles.backgroundLayer}>
               <Animated.Image
@@ -368,7 +368,7 @@ export function SignInInterstitial({ onSetUpChildDevice, onSignInComplete }: Sig
                 colors={['rgba(0,0,0,0.62)', 'rgba(0,0,0,0.28)', 'rgba(0,0,0,0.18)']}
                 start={{ x: 0.5, y: 0 }}
                 end={{ x: 0.5, y: 1 }}
-                style={StyleSheet.absoluteFillObject}
+                style={StyleSheet.absoluteFill}
               />
             </View>
             <KeyboardAvoidingView
@@ -504,7 +504,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   backgroundLayer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     overflow: 'hidden',
   },
   content: {

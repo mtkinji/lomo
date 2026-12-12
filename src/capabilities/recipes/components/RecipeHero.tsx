@@ -24,7 +24,7 @@ export function RecipeHero({ media, style }: { media: RecipeMediaAsset | null; f
       colors={[colors.pine50, colors.card, colors.shellAlt]}
       start={{ x: 0.08, y: 0 }}
       end={{ x: 0.9, y: 1 }}
-      style={[StyleSheet.absoluteFillObject, styles.fallback]}
+      style={[StyleSheet.absoluteFill, styles.fallback]}
     >
       <View style={styles.tableShadow} />
       <View style={styles.plateOuter}>

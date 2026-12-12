@@ -229,7 +229,7 @@ export function CapabilityMenu({
           }}
           accessible={false}
           pointerEvents="none"
-          style={StyleSheet.absoluteFillObject}
+          style={StyleSheet.absoluteFill}
         />
         <Pressable
           accessibilityRole="button"

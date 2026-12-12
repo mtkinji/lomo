@@ -85,7 +85,7 @@ describe('DropdownMenuContent', () => {
     const animation = menu.UNSAFE_getAllByType(NativeOnlyAnimatedView).find(
       (node) => node.props.entering,
     );
-    expect(StyleSheet.flatten(animation?.props.style)).toMatchObject(StyleSheet.absoluteFillObject);
+    expect(StyleSheet.flatten(animation?.props.style)).toMatchObject(StyleSheet.absoluteFill);
     expect(animation?.props.pointerEvents).toBe('box-none');
   });
 

@@ -1401,14 +1401,14 @@ export function ChapterDetailScreen() {
             colors={chapterGradientColors}
             start={{ x: 0.05, y: 0.05 }}
             end={{ x: 0.95, y: 0.95 }}
-            style={StyleSheet.absoluteFillObject}
+            style={StyleSheet.absoluteFill}
           />
-          <View pointerEvents="none" style={StyleSheet.absoluteFillObject}>
+          <View pointerEvents="none" style={StyleSheet.absoluteFill}>
             <LinearGradient
               colors={['rgba(255,255,255,0.04)', 'rgba(0,0,0,0.22)']}
               start={{ x: 0.2, y: 0 }}
               end={{ x: 0.8, y: 1 }}
-              style={StyleSheet.absoluteFillObject}
+              style={StyleSheet.absoluteFill}
             />
           </View>
           <View style={[styles.chapterHeroControls, { paddingTop: insets.top + spacing.md }]}>

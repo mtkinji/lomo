@@ -144,12 +144,12 @@ export const styles = StyleSheet.create({
   },
   editorialOfferPressed: { opacity: 0.92, transform: [{ scale: 0.99 }] },
   editorialOfferArtwork: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     width: "100%",
     height: "100%",
   },
   editorialOfferShade: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: "rgba(28,26,25,0.48)",
   },
   editorialOfferCopy: {

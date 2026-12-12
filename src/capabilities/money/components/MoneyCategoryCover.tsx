@@ -28,7 +28,7 @@ export function MoneyCategoryCover({
     >
       <LinearGradient
         colors={[cover?.color ?? colors.pine50, colors.pine200, colors.pine700]}
-        style={StyleSheet.absoluteFillObject}
+        style={StyleSheet.absoluteFill}
       />
       {cover && !imageFailed ? (
         <Image
@@ -37,7 +37,7 @@ export function MoneyCategoryCover({
           onError={() => setImageFailed(true)}
           resizeMode="cover"
           source={{ uri: cover.imageUrl }}
-          style={StyleSheet.absoluteFillObject}
+          style={StyleSheet.absoluteFill}
         />
       ) : null}
       <View pointerEvents="none" style={styles.scrim} />
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.pine100,
   },
   scrim: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(21,40,32,0.08)',
   },
   attribution: {
