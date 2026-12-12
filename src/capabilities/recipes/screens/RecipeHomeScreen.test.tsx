@@ -59,6 +59,17 @@ describe("Recipe Home", () => {
     expect(navigation.goBack).not.toHaveBeenCalled();
   });
 
+  it('returns a recipe opened from Today to Home even with existing Food history', () => {
+    const parent = { navigate: jest.fn() };
+    const navigation = { getParent: () => parent, getState: () => ({ index: 1 }), goBack: jest.fn() };
+    const screen = render(<RecipeHomeScreen navigation={navigation as never}
+      route={{ key: 'recipe-home', name: 'RecipeHome', params: {
+        recipeId: getStarterRecipeProjections()[0].recipe.id, source: 'home',
+      } }} />);
+    fireEvent.press(screen.getByLabelText('Back to Home'));
+    expect(parent.navigate).toHaveBeenCalledWith('SharedHome', { source: 'manual' });
+  });
+
   it.each([0, 1])('returns a meal-plan recipe to the plan at stack index %s', (index) => {
     const navigation = {
       getState: jest.fn(() => ({ index })),

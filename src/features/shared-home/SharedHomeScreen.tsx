@@ -1,4 +1,9 @@
 import { DeliveryCard } from './SharedHomeDeliveryCard';
+import { HomeToday } from './HomeToday';
+import { SegmentedControl } from '../../ui/SegmentedControl';
+import { useHomeShareRequest } from './sharedLifeShareRequest';
+import { useHouseholdModeStore } from '../household/sharedDevice/useHouseholdModeStore';
+import { useManagedChildAccessStore } from '../household/personalDevice/useManagedChildAccessStore';
 import { SharedLifeFeed } from './SharedLifeFeed';
 import { useMemo, useCallback, useEffect, useRef, useState } from 'react';
 import { useFeatureFlag } from '../../services/analytics/useFeatureFlag';
@@ -157,9 +162,40 @@ function SharedLifeHomeScreen() {
   const capabilityShell = useCapabilityShellOptional();
   const userId = useAppStore((state) => state.authIdentity?.userId ?? null);
   const route = useRoute<RouteProp<RootDrawerParamList, 'SharedHome'>>();
-  return <SharedLifeFeed key={userId ?? 'signed-out'} userId={userId} highlightedDeliveryId={route.params?.deliveryId}
+  return <HomeLanding key={userId ?? 'signed-out'} userId={userId}
+    deliveryId={route.params?.deliveryId} openMenu={capabilityShell?.openMenu} />;
+}
+
+function HomeLanding({ userId, deliveryId, openMenu }: {
+  userId: string | null; deliveryId?: string; openMenu?: () => void;
+}) {
+  const shareId = useHomeShareRequest(s => s.request?.userId === userId ? s.request?.id : undefined);
+  const sharedDevice = useHouseholdModeStore(s => Boolean(s.session));
+  const childMode = useManagedChildAccessStore(s => Boolean(s.access));
+  const householdHydrated = useHouseholdModeStore(s => s.hydrated);
+  const childHydrated = useManagedChildAccessStore(s => s.hydrated);
+  const [view, setView] = useState<'today' | 'moments'>(deliveryId || shareId ? 'moments' : 'today');
+  useEffect(() => {
+    if (deliveryId || shareId) setView('moments');
+  }, [deliveryId, shareId]);
+  if (userId && (!householdHydrated || !childHydrated)) return (
+    <AppShell><PageHeader title="Home" onPressMenu={openMenu} /><KwiltLoader /></AppShell>
+  );
+  const hasToday = Boolean(userId && !childMode && !sharedDevice);
+  const tabs = hasToday ? <SegmentedControl value={view} onChange={setView}
+    style={styles.homeTabs} accessibilityLabel="Home view" testIDPrefix="home.view"
+    options={[{ value: 'today', label: 'Today' }, { value: 'moments', label: 'Moments' }]} /> : null;
+  if (hasToday && userId && view === 'today') return (
+    <AppShell backgroundVariant="muted" fullBleedHorizontal>
+      <PageHeader title="Home" onPressMenu={openMenu} />
+      {tabs}
+      <HomeToday userId={userId} />
+    </AppShell>
+  );
+  return <SharedLifeFeed userId={userId} highlightedDeliveryId={deliveryId}
     renderFrame={(content, shareAction, moreMenu) => <AppShell backgroundVariant="muted" fullBleedHorizontal>
-      <PageHeader title="Home" onPressMenu={capabilityShell?.openMenu} rightElement={shareAction} moreMenu={moreMenu}/>
+      <PageHeader title="Home" onPressMenu={openMenu} rightElement={shareAction} moreMenu={moreMenu}/>
+      {tabs}
       {content}
     </AppShell>}/>;
 }
@@ -228,6 +264,7 @@ const styles = StyleSheet.create({
     paddingTop: spacing.xs,
     paddingHorizontal: spacing.xs,
   },
+  homeTabs: { marginHorizontal: spacing.lg, marginBottom: spacing.sm },
   centeredState: {
     flex: 1,
     alignItems: 'center',

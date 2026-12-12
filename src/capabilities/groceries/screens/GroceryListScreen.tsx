@@ -603,7 +603,10 @@ export function GroceryListScreen({ navigation, route }: Props) {
         title="Groceries"
         titleMaxFontSizeMultiplier={1.6}
         onPressMenu={route.params?.entryPoint === 'capability-menu' ? openMenu : undefined}
-        onPressBack={route.params?.entryPoint === 'capability-menu' ? undefined : () => navigation.goBack()}
+        onPressBack={route.params?.entryPoint === 'capability-menu' ? undefined : () => {
+          if (route.params?.entryPoint === 'home') navigation.getParent()?.navigate('SharedHome', { source: 'manual' });
+          else navigation.goBack();
+        }}
         moreMenu={
           list ? (
             <GroceriesMenu

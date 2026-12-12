@@ -513,6 +513,10 @@ export function RecipeHomeScreen({ navigation, route }: Props) {
     ? assessRecipeScaleability(projection.currentVersion.ingredients, projection.currentVersion.scalingState)
     : { available: false, blockers: ['recipe_unavailable'] };
   const returnFromRecipeHome = () => {
+    if (route.params.source === 'home') {
+      navigation.getParent()?.navigate('SharedHome', { source: 'manual' });
+      return;
+    }
     if (navigation.getState().index > 0) {
       navigation.goBack();
       return;
@@ -831,7 +835,7 @@ export function RecipeHomeScreen({ navigation, route }: Props) {
         showFullWidthBackground={false}
         left={
           <HeaderActionPill
-            accessibilityLabel={route.params.source === "meal_plan" ? "Back to Meal plan" : "Back to Recipes"}
+            accessibilityLabel={route.params.source === "home" ? "Back to Home" : route.params.source === "meal_plan" ? "Back to Meal plan" : "Back to Recipes"}
             materialVariant="floatingWhite"
             onPress={returnFromRecipeHome}
           >
