@@ -86,9 +86,15 @@ async function main() {
   const native = (cmd, args, cwd = src) => run(cmd, args, { env, cwd });
   native('./node_modules/.bin/expo', ['prebuild', '--platform', 'ios', '--no-install']);
   native('pod', ['install'], path.join(src, 'ios'));
+  const pods = path.join(src, 'ios', 'Pods');
+  // Build the device slice before Xcode captures nested compiler diagnostics.
+  // The Expo pod phase verifies its source/toolchain hash and reuses this slice.
+  run('./node_modules/expo-modules-jsi/apple/scripts/build-xcframework.sh', [], {
+    cwd: src,
+    env: { ...env, PLATFORM_NAME: 'iphoneos', PODS_ROOT: pods },
+  });
   // Backport RevenueCat PR 6949 for the Swift 6.4 compiler. Other pod versions
   // carry their own source and must not receive a patch for 5.67.1.
-  const pods = path.join(src, 'ios', 'Pods');
   const manifest = fs.readFileSync(path.join(pods, 'Manifest.lock'), 'utf8');
   if (/^  - RevenueCat \(5\.67\.1\)/m.test(manifest)) {
     const dep = path.join(pods, 'RevenueCat');
