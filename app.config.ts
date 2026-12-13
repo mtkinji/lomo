@@ -218,7 +218,7 @@ const config = {
           }
         : undefined,
     // Internal build number for TestFlight/App Store (must be monotonically increasing).
-    buildNumber: '140',
+    buildNumber: '141',
     // App-owned disclosures are source-controlled here because ios/ is generated.
     // Third-party SDK manifests are merged by Xcode into the archive privacy report.
     privacyManifests,
@@ -230,6 +230,15 @@ const config = {
     // Requires `apple-app-site-association` to be served from those domains.
     associatedDomains: ['applinks:go.kwilt.app', 'applinks:kwilt.app', 'applinks:app.kwilt.app', 'applinks:games.kwilt.app'],
     infoPlist: {
+      UIApplicationSceneManifest: {
+        UIApplicationSupportsMultipleScenes: false,
+        UISceneConfigurations: {
+          UIWindowSceneSessionRoleApplication: [{
+            UISceneConfigurationName: 'Kwilt',
+            UISceneDelegateClassName: '$(PRODUCT_MODULE_NAME).KwiltSceneDelegate',
+          }],
+        },
+      },
       ITSAppUsesNonExemptEncryption: false,
       // Enable Live Activities for Focus countdown (ActivityKit).
       NSSupportsLiveActivities: true,
