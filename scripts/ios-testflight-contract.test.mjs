@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -241,4 +242,18 @@ test('local TestFlight verifies the candidate and backend before using Xcode wit
     assert.match(commands, /verify:changed[\s\S]*test:ci[\s\S]*ios-local\/verify-backend.mjs candidate[\s\S]*ios-local\/release.mjs candidate/);
     assert.doesNotMatch(commands, /eas-cli/);
   } finally { fs.rmSync(binDir, { recursive: true, force: true }); }
+});
+
+const require = createRequire(import.meta.url);
+
+test('iOS can connect the Kwilt window scene when launched on iOS 27', () => {
+  const config = JSON.parse(execFileSync(process.execPath, [
+    require.resolve('expo/bin/cli'), 'config', '--type', 'introspect', '--json',
+  ], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }));
+  const manifest = config._internal.modResults.ios.infoPlist.UIApplicationSceneManifest;
+  assert.ok(manifest, 'UIKit terminates an iOS 27 SDK app at launch without a scene configuration');
+  assert.equal(manifest.UIApplicationSupportsMultipleScenes, false);
+  assert.deepEqual(manifest.UISceneConfigurations.UIWindowSceneSessionRoleApplication.map(
+    scene => scene.UISceneDelegateClassName,
+  ), ['$(PRODUCT_MODULE_NAME).KwiltSceneDelegate']);
 });

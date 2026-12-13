@@ -1413,6 +1413,12 @@ module.exports = function withAppleEcosystemIntegrations(config) {
     overwrite: true,
   });
 
+  config = withBuildSourceFile(config, {
+    filePath: 'KwiltSceneDelegate.swift',
+    contents: fs.readFileSync(path.join(__dirname, 'appleEcosystem', 'KwiltSceneDelegate.swift'), 'utf8'),
+    overwrite: true,
+  });
+
   // Spotlight open routing: selecting a Spotlight result often launches the app via NSUserActivity
   // (CSSearchableItemActionType) instead of a URL. Translate this to a deep link so we always land
   // in the existing shell/canvas (Activity detail).
@@ -1423,22 +1429,23 @@ module.exports = function withAppleEcosystemIntegrations(config) {
       );
     }
 
-    const importSrc = 'import CoreSpotlight';
-    const importAnchor = /import ReactAppDependencyProvider/;
-    config.modResults.contents = mergeContents({
-      src: config.modResults.contents,
-      newSrc: importSrc,
-      tag: 'kwilt_spotlight_import',
-      anchor: importAnchor,
-      offset: 1,
-      comment: '//',
-    }).contents;
+    // SDK 56 creates an unattached app-level window. UIKit now supplies a window scene.
+    const legacyStartup = /#if os\(iOS\) \|\| os\(tvOS\)\s+window = UIWindow\(frame: UIScreen\.main\.bounds\)\s+factory\.startReactNative\([\s\S]*?launchOptions: launchOptions\)\s+#endif/;
+    const sceneStartup = '    self.initialLaunchOptions = launchOptions';
+    let source = config.modResults.contents;
+    if (!source.includes(sceneStartup)) {
+      if (!legacyStartup.test(source) || !source.includes('var window: UIWindow?')) {
+        throw new Error('Review the Expo AppDelegate template before installing the Kwilt scene delegate.');
+      }
+      source = source.replace(legacyStartup, sceneStartup).replace(
+        'var window: UIWindow?',
+        'var window: UIWindow?\n  var initialLaunchOptions: [UIApplication.LaunchOptionsKey: Any]?',
+      );
+    }
+    config.modResults.contents = source;
 
     const handlerSrc = `
-if userActivity.activityType == CSSearchableItemActionType,
-   let info = userActivity.userInfo,
-   let id = info[CSSearchableItemActivityIdentifier] as? String,
-   let url = URL(string: "kwilt://activity/\\(id)") {
+if let url = KwiltSceneDelegate.spotlightURL(for: userActivity) {
   // Route Spotlight opens through the standard RN Linking path.
   let handled = RCTLinkingManager.application(application, open: url, options: [:])
   if handled { return true }

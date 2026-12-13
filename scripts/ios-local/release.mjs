@@ -175,7 +175,12 @@ async function main() {
   const ipa = path.join(exports, 'Kwilt.ipa');
   const payload = path.join(dir, 'verify');
   run('unzip', ['-q', ipa, '-d', payload]);
-  const bundles = packagePlists(path.join(payload, 'Payload', 'Kwilt.app'));
+  const app = path.join(payload, 'Payload', 'Kwilt.app');
+  const sceneKey = 'UIApplicationSceneManifest.UISceneConfigurations.UIWindowSceneSessionRoleApplication.0.UISceneDelegateClassName';
+  if (version(path.join(app, 'Info.plist'), sceneKey) !== 'Kwilt.KwiltSceneDelegate') {
+    throw new Error('The signed iOS app must register its window scene delegate before upload.');
+  }
+  const bundles = packagePlists(app);
   const expected = new Set([
     bundleId,
     ...['widgets', 'shield-configuration', 'shield-action', 'device-activity-monitor'].map(
