@@ -570,8 +570,8 @@ Current evidence:
 - [`eas.json`](../../eas.json) gives `testflight` and `testflight-widgets`
   `KWILT_APP_ENV=test`, enables PostHog explicitly, and enables affiliate
   retailer testing.
-- The normal `ios:testflight` script builds and auto-submits the
-  `testflight-widgets` profile to App Store Connect/TestFlight.
+- The normal `ios:testflight` script builds locally with Xcode using the
+  `testflight-widgets` settings and uploads to internal TestFlight.
 - [`src/features/screen-time/runtime/screenTimeMonetizationFlag.ts`](../../src/features/screen-time/runtime/screenTimeMonetizationFlag.ts)
   describes an “App Review rollback,” which would be unacceptable if used to
   present reviewers a different commercial experience.

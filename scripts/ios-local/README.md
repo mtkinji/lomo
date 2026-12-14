@@ -3,7 +3,7 @@
 From a clean checkout of the current `origin/main`, with the Node version in `.nvmrc`, run:
 
 ```sh
-npm run ios:testflight:local
+npm run ios:testflight
 ```
 
 Use an unused iOS build number in `app.config.ts`. Install Xcode, CocoaPods, and the lockfile dependencies. This command archives the app and four extensions, checks the signed IPA, uploads directly to Apple, and waits for processing. The export is restricted to internal TestFlight. The signed archive is retained in Xcode Organizer. The command prints the directory containing the IPA and Apple receipt.

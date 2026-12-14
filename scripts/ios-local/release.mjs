@@ -65,7 +65,7 @@ function packagePlists(root) {
 async function main() {
   const head = process.argv[2];
   if (requireCurrentMain() !== head)
-    throw new Error('Verify the current release with npm run ios:testflight:local.');
+    throw new Error('Verify the current release with npm run ios:testflight.');
   const pin = fs.readFileSync(path.join(checkout, '.nvmrc'), 'utf8').trim();
   if (process.versions.node !== pin) throw new Error('Run with Node ' + pin);
   const cache = path.join(os.homedir(), 'Library', 'Caches', 'KwiltTestFlight');
