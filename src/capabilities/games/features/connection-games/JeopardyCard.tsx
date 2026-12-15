@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import Animated, { cancelAnimation, Easing, ReduceMotion, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { gamesTheme } from '../../theme/gamesTheme';
 
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
   card: { minHeight: 236, padding: 22, gap: 16, justifyContent: 'center', alignItems: 'center',
     backgroundColor: c.face, borderTopWidth: 2, borderColor: c.edge, backfaceVisibility: 'hidden' },
   label: { color: c.gold, textTransform: 'uppercase', letterSpacing: 1.1, fontSize: 13, textAlign: 'center', fontFamily: gamesTheme.type.utility },
-  clue: { color: c.white, fontFamily: Platform.select({ ios: 'Georgia', default: 'serif' }), fontSize: 27, lineHeight: 35, textAlign: 'center' },
+  clue: { color: c.white, fontFamily: gamesTheme.type.display, fontSize: 27, lineHeight: 35, textAlign: 'center' },
   reverse: { color: c.gold, fontFamily: gamesTheme.type.display, fontSize: 33, textAlign: 'center' },
   note: { color: c.white, fontFamily: gamesTheme.type.body, fontSize: 16, lineHeight: 21, textAlign: 'center' },
 });
