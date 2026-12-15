@@ -1,0 +1,185 @@
+{
+  "opening": {
+    "clues": [
+      {
+        "category": "Mountain trail",
+        "value": 200,
+        "prompt": "A hiker who reaches the highest point of a mountain has reached its what?",
+        "response": "What is its summit?",
+        "accepted": [
+          "summit",
+          "peak"
+        ]
+      },
+      {
+        "category": "Mountain trail",
+        "value": 400,
+        "prompt": "A zigzag bend on a steep trail lets hikers gain height more gradually. It is called this.",
+        "response": "What is a switchback?"
+      },
+      {
+        "category": "Mountain trail",
+        "value": 600,
+        "prompt": "These stacked stones can mark the route across bare rock.",
+        "response": "What are cairns?"
+      },
+      {
+        "category": "Mountain trail",
+        "value": 800,
+        "prompt": "On a topographic map, lines spaced close together usually indicate this kind of slope.",
+        "response": "What is a steep slope?"
+      },
+      {
+        "category": "String section",
+        "value": 200,
+        "prompt": "The smallest and highest-pitched member of the standard orchestral bowed string family is this.",
+        "response": "What is a violin?"
+      },
+      {
+        "category": "String section",
+        "value": 400,
+        "prompt": "A guitarist may clamp this tool across the neck to raise the pitch of all the strings.",
+        "response": "What is a capo?"
+      },
+      {
+        "category": "String section",
+        "value": 600,
+        "prompt": "This large triangular instrument has strings of many lengths that the player plucks with both hands.",
+        "response": "What is a harp?"
+      },
+      {
+        "category": "String section",
+        "value": 800,
+        "prompt": "When a score says “pizzicato,” a violinist does this to the strings.",
+        "response": "What is plucking them?",
+        "accepted": [
+          "pluck",
+          "plucking",
+          "pluck the strings",
+          "plucking the strings"
+        ]
+      },
+      {
+        "category": "Pet sounds",
+        "value": 200,
+        "prompt": "A contented cat often makes this steady rumbling sound.",
+        "response": "What is a purr?"
+      },
+      {
+        "category": "Pet sounds",
+        "value": 400,
+        "prompt": "In the riddle about a dog’s voice and the outer layer of a tree, the same word names both.",
+        "response": "What is bark?"
+      },
+      {
+        "category": "Pet sounds",
+        "value": 600,
+        "prompt": "The name of this yellow songbird comes from a group of Spanish islands off the coast of Africa.",
+        "response": "What is a canary?"
+      },
+      {
+        "category": "Pet sounds",
+        "value": 800,
+        "prompt": "A rabbit communicating alarm may strike the floor with one of these large back limbs.",
+        "response": "What is a hind foot (or hind leg)?",
+        "accepted": [
+          "back foot",
+          "back leg",
+          "hind legs"
+        ]
+      }
+    ],
+    "doubleTiles": [
+      7
+    ]
+  },
+  "doubleJeopardy": {
+    "clues": [
+      {
+        "category": "Frozen world",
+        "value": 400,
+        "prompt": "A slow-moving mass of ice that forms on land and carves valleys is one of these.",
+        "response": "What is a glacier?"
+      },
+      {
+        "category": "Frozen world",
+        "value": 800,
+        "prompt": "A chunk that breaks off a glacier and floats out to sea is called this.",
+        "response": "What is an iceberg?"
+      },
+      {
+        "category": "Frozen world",
+        "value": 1200,
+        "prompt": "A long, narrow sea inlet cut by a glacier and flanked by steep cliffs is called this in Norway.",
+        "response": "What is a fjord?"
+      },
+      {
+        "category": "Frozen world",
+        "value": 1600,
+        "prompt": "This term describes ground that stays at or below freezing for at least two consecutive years.",
+        "response": "What is permafrost?"
+      },
+      {
+        "category": "Past tense",
+        "value": 400,
+        "prompt": "Replace “go” with this irregular verb to finish “Yesterday we ___ to the park.”",
+        "response": "What is went?"
+      },
+      {
+        "category": "Past tense",
+        "value": 800,
+        "prompt": "The past tense of “catch” rhymes with “taught” and is spelled with these six letters.",
+        "response": "What is caught?"
+      },
+      {
+        "category": "Past tense",
+        "value": 1200,
+        "prompt": "Complete the past perfect sentence “By noon they had ___ the canoe across the lake” with the past participle of “take.”",
+        "response": "What is taken?"
+      },
+      {
+        "category": "Past tense",
+        "value": 1600,
+        "prompt": "In “I was writing when the bell rang,” the two-word verb phrase “was writing” is in this continuous tense.",
+        "response": "What is the past continuous (or past progressive)?"
+      },
+      {
+        "category": "High bridges",
+        "value": 400,
+        "prompt": "This kind of bridge hangs its deck from main cables draped between tall towers.",
+        "response": "What is a suspension bridge?"
+      },
+      {
+        "category": "High bridges",
+        "value": 800,
+        "prompt": "A Roman stone bridge often uses this curved structure to carry loads around an opening.",
+        "response": "What is an arch?"
+      },
+      {
+        "category": "High bridges",
+        "value": 1200,
+        "prompt": "This distance between two neighboring supports of a bridge shares its name with the reach of your outstretched hands.",
+        "response": "What is a span?"
+      },
+      {
+        "category": "High bridges",
+        "value": 1600,
+        "prompt": "A horizontal beam fixed at one end and projecting freely from that support is this structural member.",
+        "response": "What is a cantilever?"
+      }
+    ],
+    "doubleTiles": [
+      3,
+      9
+    ]
+  },
+  "final": {
+    "category": "Around the clock",
+    "prompt": "At exactly three o’clock the smaller angle between the hands of an ordinary clock measures this many degrees.",
+    "response": "What is 90 degrees?",
+    "accepted": [
+      "right angle",
+      "90"
+    ]
+  }
+}

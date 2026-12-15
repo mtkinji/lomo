@@ -1,7 +1,18 @@
 import { createJeopardy, jeopardyReducer as act, winners, type JeopardyState } from '../jeopardy';
-import { jeopardyBoards } from '../jeopardyBoards';
+import fs from 'node:fs';
+import path from 'node:path';
+import { isJeopardyEpisode, type JeopardyEpisode } from '../jeopardyBoards';
+import { nextPackIndex } from '../jeopardyPacks';
 
-const first = () => createJeopardy(2);
+const root = path.resolve(__dirname, '../../../../../supabase/storage/game-content/jeopardy/v1');
+const { packs }: { packs: string[] } = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+const jeopardyBoards = packs.map((id): JeopardyEpisode => {
+  const pack: unknown = JSON.parse(fs.readFileSync(path.join(root, id + '.json'), 'utf8'));
+  if (!isJeopardyEpisode(pack)) throw new Error('Invalid Jeopardy pack ' + id);
+  return pack;
+});
+
+const first = () => createJeopardy(2, jeopardyBoards[0]);
 const clue = (s: JeopardyState, tile = 0) => act(s, { type: 'pick', tile });
 const call = (s: JeopardyState, player: number) => act(s, { type: 'call', player });
 const judge = (s: JeopardyState, correct: boolean) => act(s, { type: 'judge', correct });
@@ -32,9 +43,9 @@ it('resolves a Daily Double exclusively for the picker, including a wager above 
   expect(scored.turn.phase).toBe('resolved');
 });
 
-function lastClue(scores: number[], round: JeopardyState['round'] = 'opening') {
+function lastClue(scores: number[], round: 'opening' | 'doubleJeopardy' = 'opening') {
   const used = jeopardyBoards[0][round].clues.slice(1).map((_, i) => i + 1);
-  const s = { ...createJeopardy(scores.length), scores, used, round };
+  const s = { ...createJeopardy(scores.length, jeopardyBoards[0]), scores, used, round };
   return next(act(clue(s), { type: 'pass' }));
 }
 
@@ -55,7 +66,7 @@ it('continues even when all players are below zero, breaking a last-place tie by
 });
 
 it('gives a tied trailing player the first pick if they answered more recently', () => {
-  let s = next(judge(call(clue(createJeopardy(3)), 1), true));
+  let s = next(judge(call(clue(createJeopardy(3, jeopardyBoards[0])), 1), true));
   s = next(judge(call(clue(s, 4), 2), true));
   s = next(judge(call(clue(s, 1), 0), true));
   for (const tile of [2, 3, 5, 6, 7, 8, 9, 10, 11]) {
@@ -82,30 +93,26 @@ it('offers both second-round Daily Doubles at the current board maximum or the p
   }
 });
 
-it('locks eligible wagers before the final clue and judges each seat exactly once', () => {
+it('offers a single shared final clue and scores one spoken attempt per player', () => {
   let s = lastClue([400, 200, -200], 'doubleJeopardy');
-  expect(s.turn.phase).toBe('wagers');
-  expect(act(s, { type: 'stake', player: 2, amount: 0 })).toBe(s);
-  expect(act(s, { type: 'stake', player: 0, amount: 401 })).toBe(s);
-  s = act(s, { type: 'stake', player: 0, amount: 200 });
-  expect(act(s, { type: 'stake', player: 0, amount: 0 })).toBe(s);
-  s = act(s, { type: 'stake', player: 1, amount: 0 });
-  expect(s.turn.phase).toBe('final');
-  s = act(s, { type: 'revealFinal' });
-  s = act(s, { type: 'judgeFinal', player: 0, correct: false });
-  expect(act(s, { type: 'judgeFinal', player: 0, correct: true })).toBe(s);
-  s = act(s, { type: 'judgeFinal', player: 1, correct: true });
-  expect(s.turn.phase).toBe('finished');
-  expect(winners(s)).toEqual([0, 1]);
-  expect(s.scores).toEqual([200, 200, -200]);
+  expect(s.turn.phase).toBe('finalChoice');
+  s = act(s, { type: 'playFinal' });
+  expect(s.turn.phase).toBe('reading');
+  s = act(call(s, 0), { type: 'answer', text: 'Pacific Ocean' });
+  expect(s.scores).toEqual([-1200, 200, -200]);
+  expect(call(s, 0)).toBe(s);
+  s = act(call(s, 2), { type: 'answer', text: 'What is the Atlantic Ocean?' });
+  expect(s.scores).toEqual([-1200, 200, 1400]);
+  expect(act(s, { type: 'answer', text: 'Atlantic Ocean' })).toBe(s);
+  expect(next(s).turn.phase).toBe('finished');
 });
 
-it('finishes with no eligible wagers and replays on a fresh board with zero scores', () => {
-  const s = lastClue([0, -200], 'doubleJeopardy');
+it('can skip the public final even with no positive scores and replay from zero', () => {
+  const s = act(lastClue([0, -200], 'doubleJeopardy'), { type: 'skipFinal' });
   expect(s.turn.phase).toBe('finished');
   expect(winners(s)).toEqual([0]);
-  const replay = act(s, { type: 'replay' });
-  expect(replay.board).not.toBe(s.board);
+  const replay = createJeopardy(s.scores.length, jeopardyBoards[1]);
+  expect(replay.episode).not.toBe(s.episode);
   expect(replay.round).toBe('opening');
   expect(replay.scores).toEqual([0, 0]);
   expect(replay.used).toEqual([]);
@@ -131,4 +138,20 @@ it('gives each game two distinct boards with fresh categories, doubled values an
     prompts.push(game.final.prompt);
   }
   expect(new Set(prompts).size).toBe(prompts.length);
+});
+
+it('offers eight full games before a rematch repeats a category or final clue', () => {
+  let index = 3;
+  const seen = new Set<string>();
+  for (let replay = 0; replay < 8; replay++) {
+    const episode = jeopardyBoards[index];
+    const categories = new Set([...episode.opening.clues, ...episode.doubleJeopardy.clues].map(clue => clue.category));
+    expect(categories.size).toBe(6);
+    for (const name of [...categories, episode.final.category]) {
+      expect(seen.has(name)).toBe(false);
+      seen.add(name);
+    }
+    index = nextPackIndex(packs, packs[index]);
+  }
+  expect(seen.size).toBe(56);
 });

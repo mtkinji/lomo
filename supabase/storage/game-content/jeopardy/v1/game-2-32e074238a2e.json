@@ -1,0 +1,169 @@
+{
+  "opening": {
+    "clues": [
+      {
+        "category": "Kitchen lab",
+        "value": 200,
+        "prompt": "Pop a tray of water in the freezer and you get cubes of this.",
+        "response": "What is ice?"
+      },
+      {
+        "category": "Kitchen lab",
+        "value": 400,
+        "prompt": "This gas makes the bubbles that puff up a loaf of yeast bread.",
+        "response": "What is carbon dioxide?"
+      },
+      {
+        "category": "Kitchen lab",
+        "value": 600,
+        "prompt": "A whisk helps egg yolk hold oil and lemon juice together in this sandwich spread.",
+        "response": "What is mayonnaise?"
+      },
+      {
+        "category": "Kitchen lab",
+        "value": 800,
+        "prompt": "Sugar heated until it melts and turns amber has undergone this browning process.",
+        "response": "What is caramelization?"
+      },
+      {
+        "category": "Music makers",
+        "value": 200,
+        "prompt": "This keyboard instrument hides hammers that strike strings when you press its keys.",
+        "response": "What is a piano?"
+      },
+      {
+        "category": "Music makers",
+        "value": 400,
+        "prompt": "A sliding tube lets a player change the pitch of this brass instrument.",
+        "response": "What is a trombone?"
+      },
+      {
+        "category": "Music makers",
+        "value": 600,
+        "prompt": "Moving the tonic from one C to the next higher C takes you up this interval.",
+        "response": "What is an octave?"
+      },
+      {
+        "category": "Music makers",
+        "value": 800,
+        "prompt": "A composer writes this Italian word to ask musicians to get gradually louder.",
+        "response": "What is crescendo?"
+      },
+      {
+        "category": "Ancient worlds",
+        "value": 200,
+        "prompt": "The Great Pyramid of Giza stands in this country.",
+        "response": "What is Egypt?"
+      },
+      {
+        "category": "Ancient worlds",
+        "value": 400,
+        "prompt": "Vesuvius buried this Roman city in AD 79. Its name begins with P.",
+        "response": "What is Pompeii?"
+      },
+      {
+        "category": "Ancient worlds",
+        "value": 600,
+        "prompt": "The Incas built Machu Picchu high in this South American mountain range.",
+        "response": "What are the Andes?"
+      },
+      {
+        "category": "Ancient worlds",
+        "value": 800,
+        "prompt": "Ancient scribes pressed wedges into clay to make this writing system.",
+        "response": "What is cuneiform?"
+      }
+    ],
+    "doubleTiles": [
+      10
+    ]
+  },
+  "doubleJeopardy": {
+    "clues": [
+      {
+        "category": "Wild weather",
+        "value": 400,
+        "prompt": "You see lightning before you hear this sound because light travels faster than sound.",
+        "response": "What is thunder?"
+      },
+      {
+        "category": "Wild weather",
+        "value": 800,
+        "prompt": "On cold mornings, water vapor can form these ice crystals on grass and windows.",
+        "response": "What is frost?"
+      },
+      {
+        "category": "Wild weather",
+        "value": 1200,
+        "prompt": "A falling reading on this air-pressure instrument can signal an approaching storm.",
+        "response": "What is a barometer?"
+      },
+      {
+        "category": "Wild weather",
+        "value": 1600,
+        "prompt": "This line on a weather map connects places with equal air pressure.",
+        "response": "What is an isobar?",
+        "accepted": [
+          "isobar"
+        ]
+      },
+      {
+        "category": "Paper trail",
+        "value": 400,
+        "prompt": "Fold a square of paper into a crane and you have practiced this Japanese art.",
+        "response": "What is origami?"
+      },
+      {
+        "category": "Paper trail",
+        "value": 800,
+        "prompt": "In a library book, this alphabetical list at the back tells you which pages mention a subject.",
+        "response": "What is the index?"
+      },
+      {
+        "category": "Paper trail",
+        "value": 1200,
+        "prompt": "On a map, a tiny picture of a tent might mean a campground. This guide explains the symbols.",
+        "response": "What is the legend (or key)?"
+      },
+      {
+        "category": "Paper trail",
+        "value": 1600,
+        "prompt": "A faint design formed by variations in a sheet of paper’s thickness appears when you hold it up to the light.",
+        "response": "What is a watermark?"
+      },
+      {
+        "category": "In motion",
+        "value": 400,
+        "prompt": "A seesaw is this simple machine, with a board balanced on a support.",
+        "response": "What is a lever?"
+      },
+      {
+        "category": "In motion",
+        "value": 800,
+        "prompt": "This force between a bike’s brake pads and its rim slows the spinning wheel.",
+        "response": "What is friction?"
+      },
+      {
+        "category": "In motion",
+        "value": 1200,
+        "prompt": "A speedometer shows speed. Add the direction of travel and you have this quantity.",
+        "response": "What is velocity?"
+      },
+      {
+        "category": "In motion",
+        "value": 1600,
+        "prompt": "This property, described in Newton’s first law, keeps a puck gliding until a net force changes its motion.",
+        "response": "What is inertia?"
+      }
+    ],
+    "doubleTiles": [
+      3,
+      6
+    ]
+  },
+  "final": {
+    "category": "Book friends",
+    "prompt": "In a book by A. A. Milne, Christopher Robin plays with this honey-loving bear in the Hundred Acre Wood.",
+    "response": "Who is Winnie-the-Pooh?"
+  }
+}

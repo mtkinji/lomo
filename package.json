@@ -137,6 +137,7 @@
     "expo-secure-store": "~56.0.4",
     "expo-sensors": "~56.0.6",
     "expo-speech": "~56.0.3",
+    "expo-speech-recognition": "56.0.4",
     "expo-status-bar": "~56.0.4",
     "expo-system-ui": "~56.0.5",
     "expo-task-manager": "~56.0.27",

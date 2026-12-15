@@ -1,0 +1,185 @@
+{
+  "opening": {
+    "clues": [
+      {
+        "category": "At the zoo",
+        "value": 200,
+        "prompt": "This black-and-white bear gets much of its diet from bamboo.",
+        "response": "What is a giant panda?",
+        "accepted": [
+          "panda",
+          "panda bear"
+        ]
+      },
+      {
+        "category": "At the zoo",
+        "value": 400,
+        "prompt": "This marsupial carries its young in a pouch and is famous for powerful hopping legs.",
+        "response": "What is a kangaroo?"
+      },
+      {
+        "category": "At the zoo",
+        "value": 600,
+        "prompt": "Tall even for its family, this living bird lays the largest eggs of any bird species.",
+        "response": "What is the ostrich?"
+      },
+      {
+        "category": "At the zoo",
+        "value": 800,
+        "prompt": "This small relative of the giraffe has striped legs and lives in forests in the Democratic Republic of the Congo.",
+        "response": "What is an okapi?"
+      },
+      {
+        "category": "Folk instruments",
+        "value": 200,
+        "prompt": "Squeeze the bellows of this instrument while playing keys or buttons to make reeds vibrate.",
+        "response": "What is an accordion?"
+      },
+      {
+        "category": "Folk instruments",
+        "value": 400,
+        "prompt": "A washboard player in a jug band often wears these sewing tools on the fingertips to scrape the ridges.",
+        "response": "What are thimbles?"
+      },
+      {
+        "category": "Folk instruments",
+        "value": 600,
+        "prompt": "A small four-stringed instrument strongly associated with Hawaiian music bears this Hawaiian name.",
+        "response": "What is a ukulele?"
+      },
+      {
+        "category": "Folk instruments",
+        "value": 800,
+        "prompt": "A banjo’s bridge rests on a stretched membrane much like the head of this percussion instrument.",
+        "response": "What is a drum?"
+      },
+      {
+        "category": "Road signs",
+        "value": 200,
+        "prompt": "In the United States this three-sided traffic sign tells drivers to give others the right of way.",
+        "response": "What is a yield sign?"
+      },
+      {
+        "category": "Road signs",
+        "value": 400,
+        "prompt": "On a map legend, N, E, S and W are the four directions called these.",
+        "response": "What are the cardinal directions?"
+      },
+      {
+        "category": "Road signs",
+        "value": 600,
+        "prompt": "On U.S. highways, a road that temporarily takes you around a closure is called this.",
+        "response": "What is a detour?"
+      },
+      {
+        "category": "Road signs",
+        "value": 800,
+        "prompt": "A road sign showing two lanes narrowing into one warns drivers to perform this maneuver.",
+        "response": "What is merging?"
+      }
+    ],
+    "doubleTiles": [
+      5
+    ]
+  },
+  "doubleJeopardy": {
+    "clues": [
+      {
+        "category": "Hidden words",
+        "value": 400,
+        "prompt": "The last four letters of “scarecrow” name this black bird.",
+        "response": "What is a crow?"
+      },
+      {
+        "category": "Hidden words",
+        "value": 800,
+        "prompt": "Remove the first letter from “train” and the remaining word names this kind of weather.",
+        "response": "What is rain?"
+      },
+      {
+        "category": "Hidden words",
+        "value": 1200,
+        "prompt": "Read the first five letters of “planet” to find a word for a flat surface in geometry.",
+        "response": "What is a plane?"
+      },
+      {
+        "category": "Hidden words",
+        "value": 1600,
+        "prompt": "Move the first letter of “stable” to its end. You get this plural word for pieces of furniture.",
+        "response": "What are tables?"
+      },
+      {
+        "category": "Desert life",
+        "value": 400,
+        "prompt": "This spiny family of plants includes prickly pears and saguaros.",
+        "response": "What are cacti?",
+        "accepted": [
+          "cactus",
+          "cactuses"
+        ]
+      },
+      {
+        "category": "Desert life",
+        "value": 800,
+        "prompt": "A green spot with water in a desert is known by this name.",
+        "response": "What is an oasis?"
+      },
+      {
+        "category": "Desert life",
+        "value": 1200,
+        "prompt": "Unlike the two-humped Bactrian camel, a dromedary has this many humps.",
+        "response": "What is one?",
+        "accepted": [
+          "1"
+        ]
+      },
+      {
+        "category": "Desert life",
+        "value": 1600,
+        "prompt": "This desert rodent named for its hopping style has external cheek pouches for carrying seeds.",
+        "response": "What is a kangaroo rat?"
+      },
+      {
+        "category": "Time travelers",
+        "value": 400,
+        "prompt": "Ten years make up this interval of time.",
+        "response": "What is a decade?"
+      },
+      {
+        "category": "Time travelers",
+        "value": 800,
+        "prompt": "This extra date appears on the calendar in a Gregorian leap year.",
+        "response": "What is February 29?",
+        "accepted": [
+          "february 29th",
+          "february twenty ninth",
+          "leap day"
+        ]
+      },
+      {
+        "category": "Time travelers",
+        "value": 1200,
+        "prompt": "Earth takes about 365 days to complete this motion around the Sun.",
+        "response": "What is one orbit (or revolution)?",
+        "accepted": [
+          "orbit"
+        ]
+      },
+      {
+        "category": "Time travelers",
+        "value": 1600,
+        "prompt": "The abbreviation BCE stands for this phrase when dating events.",
+        "response": "What is Before the Common Era?"
+      }
+    ],
+    "doubleTiles": [
+      3,
+      7
+    ]
+  },
+  "final": {
+    "category": "Famous journeys",
+    "prompt": "In Jules Verne’s novel, Phileas Fogg bets he can travel around the world in this many days.",
+    "response": "What is eighty?"
+  }
+}

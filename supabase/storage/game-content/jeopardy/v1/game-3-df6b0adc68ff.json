@@ -1,0 +1,174 @@
+{
+  "opening": {
+    "clues": [
+      {
+        "category": "Back garden",
+        "value": 200,
+        "prompt": "This underground part of a carrot plant is the orange part most people eat.",
+        "response": "What is the root?"
+      },
+      {
+        "category": "Back garden",
+        "value": 400,
+        "prompt": "Moving a young plant from its pot into a garden bed is called this.",
+        "response": "What is transplanting?"
+      },
+      {
+        "category": "Back garden",
+        "value": 600,
+        "prompt": "A pile of leaves and kitchen scraps breaks down into this dark material that gardeners mix into soil.",
+        "response": "What is compost?"
+      },
+      {
+        "category": "Back garden",
+        "value": 800,
+        "prompt": "In a flower, these powdery grains travel from an anther to a stigma.",
+        "response": "What is pollen?"
+      },
+      {
+        "category": "At the movies",
+        "value": 200,
+        "prompt": "Before a movie comes out, this short preview shows a few scenes from it.",
+        "response": "What is a trailer?"
+      },
+      {
+        "category": "At the movies",
+        "value": 400,
+        "prompt": "The list rolling up the screen after a film names the people who made it. These are the closing what?",
+        "response": "What are credits?"
+      },
+      {
+        "category": "At the movies",
+        "value": 600,
+        "prompt": "An artist sketches a movie shot by shot on this kind of board before filming starts.",
+        "response": "What is a storyboard?"
+      },
+      {
+        "category": "At the movies",
+        "value": 800,
+        "prompt": "A sound artist making footsteps or rustling fabric in sync with a finished scene is practicing this craft named for Jack.",
+        "response": "What is Foley?"
+      },
+      {
+        "category": "Fast feet",
+        "value": 200,
+        "prompt": "This race ends with runners crossing a line after 100 meters on a straight track.",
+        "response": "What is the 100-meter dash (or sprint)?",
+        "accepted": [
+          "100 meter sprint",
+          "hundred meter dash"
+        ]
+      },
+      {
+        "category": "Fast feet",
+        "value": 400,
+        "prompt": "Runners pass this short tube to a teammate in a relay.",
+        "response": "What is a baton?"
+      },
+      {
+        "category": "Fast feet",
+        "value": 600,
+        "prompt": "This track event asks runners to clear barriers and land in a water pit.",
+        "response": "What is the steeplechase?"
+      },
+      {
+        "category": "Fast feet",
+        "value": 800,
+        "prompt": "Four laps of a standard 400-meter outdoor track cover this many kilometers.",
+        "response": "What is 1.6 kilometers?",
+        "accepted": [
+          "1.6 kilometres",
+          "1.6 km"
+        ]
+      }
+    ],
+    "doubleTiles": [
+      6
+    ]
+  },
+  "doubleJeopardy": {
+    "clues": [
+      {
+        "category": "Under the city",
+        "value": 400,
+        "prompt": "In London, this rail system is nicknamed the Tube.",
+        "response": "What is the Underground?"
+      },
+      {
+        "category": "Under the city",
+        "value": 800,
+        "prompt": "Open one of these heavy street covers and a worker can climb down to inspect a sewer.",
+        "response": "What is a manhole cover?"
+      },
+      {
+        "category": "Under the city",
+        "value": 1200,
+        "prompt": "A layer of water-bearing rock beneath the ground is called this.",
+        "response": "What is an aquifer?"
+      },
+      {
+        "category": "Under the city",
+        "value": 1600,
+        "prompt": "In ancient Rome, the Cloaca Maxima carried wastewater. It was an early example of this public system.",
+        "response": "What is a sewer?"
+      },
+      {
+        "category": "Book bindings",
+        "value": 400,
+        "prompt": "The part of a closed book that faces you on a shelf usually bears the title and has this anatomical name.",
+        "response": "What is the spine?"
+      },
+      {
+        "category": "Book bindings",
+        "value": 800,
+        "prompt": "A brief introduction written by another person at the front of a book is this, pronounced like “forward.”",
+        "response": "What is a foreword?"
+      },
+      {
+        "category": "Book bindings",
+        "value": 1200,
+        "prompt": "This list near the back of a book explains unfamiliar words used in the text.",
+        "response": "What is a glossary?"
+      },
+      {
+        "category": "Book bindings",
+        "value": 1600,
+        "prompt": "In a printed book, a decorative illustration on the page facing the title page is called this.",
+        "response": "What is a frontispiece?"
+      },
+      {
+        "category": "Light show",
+        "value": 400,
+        "prompt": "Pass white light through this triangular glass solid and a spectrum can spread across the wall.",
+        "response": "What is a prism?"
+      },
+      {
+        "category": "Light show",
+        "value": 800,
+        "prompt": "A spoon seems bent where it enters a glass of water because light changes direction by this process.",
+        "response": "What is refraction?"
+      },
+      {
+        "category": "Light show",
+        "value": 1200,
+        "prompt": "A material that lets light through but blurs what lies behind it is described by this word beginning with T.",
+        "response": "What is translucent?"
+      },
+      {
+        "category": "Light show",
+        "value": 1600,
+        "prompt": "Red, green and blue light in equal amounts combine to make light of this color.",
+        "response": "What is white?"
+      }
+    ],
+    "doubleTiles": [
+      2,
+      10
+    ]
+  },
+  "final": {
+    "category": "Across the desert",
+    "prompt": "The ancient caravan city of Timbuktu sits near the southern edge of this vast African desert.",
+    "response": "What is the Sahara?"
+  }
+}

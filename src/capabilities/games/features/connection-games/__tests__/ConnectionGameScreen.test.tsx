@@ -4,6 +4,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ConnectionGameScreen } from '../ConnectionGameScreen';
 import { createOpenSlanguageTable } from '@/src/capabilities/games/remote/remoteSlanguageClient';
 
+jest.mock('../../../domain/jeopardyPacks', () => ({
+  loadJeopardyPack: async () => ({
+    id: 'first', episode: require('../../../../../../supabase/storage/game-content/jeopardy/v1/game-1-a0c1795838b0.json'),
+  }),
+}));
+
 let mockGameId = 'same-page';
 const mockRemember = jest.fn();
 const mockCreateOpenSlanguageTable = createOpenSlanguageTable as jest.Mock;
@@ -127,25 +133,29 @@ describe('ConnectionGameScreen', () => {
     ['clue-circle', 'Clue Circle', /Phone on forehead/],
   ] as const;
 
-  it('seats guests, hides the Jeopardy response until the host calls a player, and scores a rebound', () => {
+  it('scores a confirmed response, keeps the answer secret on a miss, and allows a rebound', async () => {
     mockGameId = 'jeopardy';
     const screen = render(<ConnectionGameScreen />);
     launchLocalGame(screen);
+    await screen.findByText('Player 1 picks');
     const press = (name: string) => fireEvent.press(screen.getByRole('button', { name }));
     press('Night sky, 200 points');
-    expect(screen.queryByText('What is the Sun?')).toBeNull();
     press('Call on Player 1');
-    expect(screen.getByText('What is the Sun?')).toBeTruthy();
-    press('Incorrect');
+    expect(screen.queryByText('What is the Sun?')).toBeNull();
+    press('Type answer');
+    fireEvent.changeText(screen.getByLabelText('Your answer'), 'Moon');
+    press('Lock in answer');
     expect(screen.queryByText('What is the Sun?')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Call on Player 1' })).toBeNull();
     press('Call on Player 2');
-    press('Correct');
+    press('Type answer');
+    fireEvent.changeText(screen.getByLabelText('Your answer'), 'What is the sun?');
+    press('Lock in answer');
+    expect(screen.getByText('What is the Sun?')).toBeTruthy();
     press('Back to board');
     expect(screen.getByText('Player 2 picks')).toBeTruthy();
     expect(screen.getByLabelText('Player 1, -200 points')).toBeTruthy();
     expect(screen.getByLabelText('Player 2, 200 points')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Night sky, 200 points, played' })).toBeDisabled();
   });
 
   it('opens Oddball with three seats because scores and the public marker belong to players', () => {

@@ -1,17 +1,40 @@
-import { useReducer } from 'react';
+import { useEffect, useReducer, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Pressable } from '@/src/ui/HapticPressable';
-import { createJeopardy, doubleLimit, jeopardyReducer, winners } from '../../domain/jeopardy';
-import { jeopardyBoards } from '../../domain/jeopardyBoards';
+import { activeJeopardyBoard, finalClueValue, createJeopardy, doubleLimit, jeopardyReducer, winners } from '../../domain/jeopardy';
+import type { JeopardyEpisode } from '../../domain/jeopardyBoards';
+import { loadJeopardyPack, type JeopardyPack } from '../../domain/jeopardyPacks';
 import { gamesTheme } from '../../theme/gamesTheme';
 import { GameButton } from '../../ui/GameButton';
-import { PlayCard } from './ConnectionGameFrame';
+import { JeopardyCard, jeopardyColors } from './JeopardyCard';
+
+import { JeopardyAnswerEntry } from './JeopardyAnswerEntry';
 
 export function JeopardyGame({ players }: { players: string[] }) {
-  const [game, dispatch] = useReducer(jeopardyReducer, players.length, createJeopardy);
+  const [pack, setPack] = useState<JeopardyPack | null>(null);
+  const [request, setRequest] = useState<{ previous?: string }>({});
+  const [error, setError] = useState('');
+  useEffect(() => {
+    let active = true;
+    setError('');
+    loadJeopardyPack(request.previous).then(next => { if (active) setPack(next); })
+      .catch(() => { if (active) setError('Connect to download a Jeopardy game, then try again.'); });
+    return () => { active = false; };
+  }, [request]);
+  if (!pack) return <View style={styles.table}>
+    <Text accessibilityLiveRegion="polite" style={styles.hint}>{error || 'Opening your game…'}</Text>
+    {Boolean(error) && <GameButton onPress={() => setRequest({ ...request })}>Try again</GameButton>}
+  </View>;
+  return <JeopardyTable players={players} episode={pack.episode} onReplay={() => {
+    setPack(null);
+    setRequest({ previous: pack.id });
+  }} />;
+}
+
+export function JeopardyTable({ players, episode, onReplay }: { players: string[]; episode: JeopardyEpisode; onReplay: () => void }) {
+  const [game, dispatch] = useReducer(jeopardyReducer, players.length, count => createJeopardy(count, episode));
   const { turn, scores, picker } = game;
-  const episode = jeopardyBoards[game.board];
-  const board = episode[game.round];
+  const board = activeJeopardyBoard(game);
   const secondRound = game.round === 'doubleJeopardy';
   const lastTile = game.used.length + 1 === board.clues.length;
   const clue = 'tile' in turn ? board.clues[turn.tile] : null;
@@ -45,25 +68,23 @@ export function JeopardyGame({ players }: { players: string[] }) {
             ? 'Clues are worth double. Two Daily Doubles are hidden on this board.'
             : 'One person hosts. Pick a category and value, then raise a hand to answer in the form of a question.'}</Text>}
         </>;
-      case 'double':
-      case 'wagers': {
-        const daily = turn.phase === 'double';
-        const player = daily ? picker : scores.findIndex((score, index) => score > 0 && game.wagers[index] === null);
-        const limit = daily ? doubleLimit(game) : scores[player];
-        const amounts = [...new Set([daily ? 100 : 0, Math.floor(limit / 2), limit])];
+      case 'double': {
+        const limit = doubleLimit(game);
+        const amounts = [...new Set([100, Math.floor(limit / 2), limit])];
         return <>
-          <PlayCard eyebrow={daily ? 'DAILY DOUBLE' : 'FINAL JEOPARDY'} title={daily ? clue?.category : episode.final.category}
-            copy={daily ? 'Only the picker answers this one. Choose your wager before reading the clue.' : 'Players with positive scores each lock in a wager before the clue.'} />
-          <Text style={styles.title}>{players[player]}’s wager</Text>
+          <JeopardyCard key="double" flipFrom={String(clue?.value)} eyebrow="DAILY DOUBLE" title={clue?.category}
+            copy="Only the picker answers. Choose a wager before reading the clue." />
+          <Text style={styles.title}>{players[picker]}’s wager</Text>
           <View style={styles.actions}>{amounts.map(amount =>
-            <GameButton key={amount} tone="paper" accessibilityLabel={`Wager ${amount} points for ${players[player]}`}
-              onPress={() => dispatch({ type: 'stake', amount, player })}>{amount}</GameButton>)}</View>
+            <GameButton key={amount} tone="paper" accessibilityLabel={`Wager ${amount} points for ${players[picker]}`}
+              onPress={() => dispatch({ type: 'stake', amount, player: picker })}>{amount}</GameButton>)}</View>
         </>;
       }
       case 'reading':
         return <>
-          <PlayCard eyebrow={`${clue?.category} · ${turn.stake ?? clue?.value} points`} title={clue?.prompt} />
-          <Text style={styles.hint}>{turn.stake !== undefined ? `Only ${players[picker]} answers.` : 'Call on a player.'} After they answer, face the phone toward you and tap their name to check.</Text>
+          <JeopardyCard key={`clue-${turn.tile}`} flipFrom={!turn.tried.length ? String(turn.stake ?? clue?.value) : undefined} eyebrow={`${clue?.category} · ${turn.stake ?? clue?.value} points`} title={clue?.prompt} />
+          {game.verdict && <Text accessibilityLiveRegion="polite" style={styles.title}>{players[game.verdict.player]} · {game.verdict.change} points</Text>}
+          <Text style={styles.hint}>{turn.stake !== undefined ? `Only ${players[picker]} answers.` : 'Who’s answering?'} Select a player, then tap Speak answer.</Text>
           <View style={styles.actions}>{players.map((name, player) => {
             if (turn.tried.includes(player) || (turn.stake !== undefined && player !== picker)) return null;
             return <GameButton key={player} tone="paper" accessibilityLabel={`Call on ${name}`} onPress={() => dispatch({ type: 'call', player })}>{name}</GameButton>;
@@ -72,34 +93,30 @@ export function JeopardyGame({ players }: { players: string[] }) {
         </>;
       case 'judging':
         return <>
-          <PlayCard eyebrow="HOST’S ANSWER KEY" title={clue?.response} copy={`Did ${players[turn.player]} get it?`} />
-          <Judgment onJudge={correct => dispatch({ type: 'judge', correct })} />
+          <JeopardyCard key="answering" eyebrow={clue?.category} title={clue?.prompt} />
+          <JeopardyAnswerEntry key={turn.player} player={players[turn.player]} onAnswer={text => dispatch({ type: 'answer', text })} />
         </>;
       case 'resolved':
         return <>
-          <PlayCard eyebrow={clue?.category} title={clue?.response} />
-          <GameButton onPress={() => dispatch({ type: 'next' })}>{lastTile && !secondRound ? 'Start Double Jeopardy' : lastTile ? 'Finish board' : 'Back to board'}</GameButton>
+          <JeopardyCard key="resolved" flipFrom={clue?.prompt} eyebrow={clue?.category} title={clue?.response}
+            copy={game.verdict ? `${players[game.verdict.player]} · ${game.verdict.change > 0 ? '+' : ''}${game.verdict.change} points` : undefined} />
+          <GameButton onPress={() => dispatch({ type: 'next' })}>{game.round === 'final' ? 'See final scores'
+            : lastTile ? (secondRound ? 'Finish board' : 'Start Double Jeopardy') : 'Back to board'}</GameButton>
         </>;
-      case 'final':
+      case 'finalChoice':
         return <>
-          <PlayCard eyebrow={`FINAL JEOPARDY · ${episode.final.category}`} title={episode.final.prompt}
-            copy="Have each finalist write down an answer or quietly tell the host. Reveal once everyone has answered." />
-          <GameButton onPress={() => dispatch({ type: 'revealFinal' })}>Reveal final response</GameButton>
+          <JeopardyCard eyebrow="FINAL JEOPARDY" title={episode.final.category}
+            copy={`One shared clue for ${finalClueValue.toLocaleString()} points. Anyone can answer. A miss costs the same and opens the clue to the others.`} />
+          <GameButton tone="turmeric" onPress={() => dispatch({ type: 'playFinal' })}>Play final clue</GameButton>
+          <GameButton tone="ghost" onPress={() => dispatch({ type: 'skipFinal' })}>Finish with current scores</GameButton>
         </>;
-      case 'judgingFinal': {
-        const player = game.wagers.findIndex(amount => amount !== null);
-        return <>
-          <PlayCard eyebrow="FINAL RESPONSE" title={episode.final.response} copy={`Did ${players[player]} get it? Wagered ${game.wagers[player]} points.`} />
-          <Judgment onJudge={correct => dispatch({ type: 'judgeFinal', player, correct })} />
-        </>;
-      }
       case 'finished': {
         const leaders = winners(game);
         const names = leaders.map(index => players[index]).join(' & ');
         return <>
-          <PlayCard eyebrow="FINAL SCORES" title={leaders.length === 1 ? `${names} wins!` : `${names} tie!`}
+          <JeopardyCard eyebrow="FINAL SCORES" title={leaders.length === 1 ? `${names} wins!` : `${names} tie!`}
             copy={`${scores[leaders[0]]} points`} />
-          <GameButton onPress={() => dispatch({ type: 'replay' })}>Play another board</GameButton>
+          <GameButton onPress={onReplay}>Play another board</GameButton>
         </>;
       }
     }
@@ -114,31 +131,24 @@ export function JeopardyGame({ players }: { players: string[] }) {
   </View>;
 }
 
-function Judgment({ onJudge }: { onJudge: (correct: boolean) => void }) {
-  return <View style={styles.actions}>
-    <GameButton tone="turmeric" onPress={() => onJudge(true)}>Correct</GameButton>
-    <GameButton tone="paper" onPress={() => onJudge(false)}>Incorrect</GameButton>
-  </View>;
-}
-
 const { colors, type } = gamesTheme;
 const styles = StyleSheet.create({
   table: { width: '100%', maxWidth: 820, alignSelf: 'center', gap: 14 },
-  roundTitle: { textAlign: 'center', fontFamily: type.display, color: colors.felt, fontSize: 20 },
+  roundTitle: { textAlign: 'center', fontFamily: type.display, color: jeopardyColors.header, fontSize: 20 },
   title: { textAlign: 'center', fontFamily: type.display, color: colors.ink, fontSize: 25 },
   hint: { textAlign: 'center', fontFamily: type.body, color: colors.ink, fontSize: 16 },
-  board: { flexDirection: 'row', gap: 5, padding: 6, borderRadius: 18, backgroundColor: colors.feltDark },
-  column: { flex: 1, gap: 5 },
-  category: { flexGrow: 1, minHeight: 52, justifyContent: 'center', paddingHorizontal: 3 },
-  categoryText: { fontFamily: type.display, color: colors.paper, fontSize: 16, textAlign: 'center' },
-  tile: { minHeight: 48, justifyContent: 'center', borderRadius: 9, backgroundColor: colors.feltLight, paddingVertical: 6 },
-  tileValue: { textAlign: 'center', fontFamily: type.display, color: colors.turmeric, fontSize: 25, fontVariant: ['tabular-nums'] },
-  played: { backgroundColor: colors.felt },
-  playedValue: { color: colors.paper, fontSize: 18 },
+  board: { flexDirection: 'row', gap: 3, padding: 4, borderRadius: 5, backgroundColor: jeopardyColors.frame },
+  column: { flex: 1, gap: 3 },
+  category: { flexGrow: 1, minHeight: 56, justifyContent: 'center', paddingHorizontal: 4, backgroundColor: jeopardyColors.header, borderTopWidth: 2, borderColor: jeopardyColors.edge },
+  categoryText: { fontFamily: type.display, color: jeopardyColors.white, textTransform: 'uppercase', fontSize: 15, textAlign: 'center' },
+  tile: { minHeight: 54, justifyContent: 'center', borderTopWidth: 1, borderColor: jeopardyColors.edge, backgroundColor: jeopardyColors.face, paddingVertical: 6 },
+  tileValue: { textAlign: 'center', fontFamily: type.display, color: jeopardyColors.gold, fontSize: 29, textShadowColor: jeopardyColors.frame, textShadowOffset: { width: 1, height: 2 }, textShadowRadius: 1, fontVariant: ['tabular-nums'] },
+  played: { backgroundColor: jeopardyColors.spent, borderColor: jeopardyColors.spent },
+  playedValue: { color: jeopardyColors.silver, fontSize: 18 },
   pressed: { opacity: 0.75 },
   actions: { flexDirection: 'row', gap: 10, flexWrap: 'wrap', justifyContent: 'center' },
   scores: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
-  score: { flexShrink: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: 7, borderRadius: 14, backgroundColor: colors.paper, paddingHorizontal: 12, paddingVertical: 6 },
-  name: { flexShrink: 1, color: colors.ink, fontFamily: type.body, fontSize: 14 },
-  total: { color: colors.felt, fontFamily: type.display, fontSize: 19, fontVariant: ['tabular-nums'] },
+  score: { flexShrink: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: 9, borderRadius: 4, borderBottomWidth: 3, borderColor: jeopardyColors.edge, backgroundColor: jeopardyColors.frame, paddingHorizontal: 13, paddingVertical: 8 },
+  name: { flexShrink: 1, color: jeopardyColors.white, fontFamily: type.body, fontSize: 14 },
+  total: { color: jeopardyColors.gold, fontFamily: type.display, fontSize: 19, fontVariant: ['tabular-nums'] },
 });

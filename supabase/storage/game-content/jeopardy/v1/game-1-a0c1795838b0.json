@@ -1,0 +1,187 @@
+{
+  "opening": {
+    "clues": [
+      {
+        "category": "Night sky",
+        "value": 200,
+        "prompt": "This nearby star makes a shadow follow you on a sunny day.",
+        "response": "What is the Sun?",
+        "accepted": [
+          "Sol"
+        ]
+      },
+      {
+        "category": "Night sky",
+        "value": 400,
+        "prompt": "When this rocky neighbor slips between Earth and the Sun, we can see a solar eclipse.",
+        "response": "What is the Moon?",
+        "accepted": [
+          "luna"
+        ]
+      },
+      {
+        "category": "Night sky",
+        "value": 600,
+        "prompt": "The Big Dipper forms part of this “Great Bear” constellation.",
+        "response": "What is Ursa Major?"
+      },
+      {
+        "category": "Night sky",
+        "value": 800,
+        "prompt": "This pole star appears almost still as the northern sky turns around it.",
+        "response": "What is Polaris (the North Star)?"
+      },
+      {
+        "category": "Animal tricks",
+        "value": 200,
+        "prompt": "When danger comes close, this prickly little mammal can roll into a ball.",
+        "response": "What is a hedgehog?",
+        "accepted": [
+          "hedgehogs"
+        ]
+      },
+      {
+        "category": "Animal tricks",
+        "value": 400,
+        "prompt": "This eight-armed sea animal can disappear behind a cloud of ink.",
+        "response": "What is an octopus?"
+      },
+      {
+        "category": "Animal tricks",
+        "value": 600,
+        "prompt": "A honeybee tells its sisters where food is by doing this back-and-forth dance.",
+        "response": "What is the waggle dance?"
+      },
+      {
+        "category": "Animal tricks",
+        "value": 800,
+        "prompt": "A tadpole grows legs and loses its tail in this kind of transformation.",
+        "response": "What is metamorphosis?"
+      },
+      {
+        "category": "Word play",
+        "value": 200,
+        "prompt": "Swap the first letter in “cat” to name something worn on your head.",
+        "response": "What is a hat?"
+      },
+      {
+        "category": "Word play",
+        "value": 400,
+        "prompt": "Read “stressed” backward and you get this sweet ending to a meal, in the plural.",
+        "response": "What are desserts?"
+      },
+      {
+        "category": "Word play",
+        "value": 600,
+        "prompt": "Two words that sound alike, such as “flour” and “flower,” are called these.",
+        "response": "What are homophones?"
+      },
+      {
+        "category": "Word play",
+        "value": 800,
+        "prompt": "“Listen” becomes “silent” when you rearrange its letters, making one of these.",
+        "response": "What is an anagram?"
+      }
+    ],
+    "doubleTiles": [
+      6
+    ]
+  },
+  "doubleJeopardy": {
+    "clues": [
+      {
+        "category": "Deep blue",
+        "value": 400,
+        "prompt": "A blue whale has to surface to breathe through these openings on top of its head.",
+        "response": "What are blowholes?",
+        "accepted": [
+          "blowhole"
+        ]
+      },
+      {
+        "category": "Deep blue",
+        "value": 800,
+        "prompt": "In its forests off the California coast, this giant brown seaweed grows toward the sunlight.",
+        "response": "What is kelp?"
+      },
+      {
+        "category": "Deep blue",
+        "value": 1200,
+        "prompt": "Reef-building colonies may look like stone, but each one is built by tiny animals called these.",
+        "response": "What are coral polyps?"
+      },
+      {
+        "category": "Deep blue",
+        "value": 1600,
+        "prompt": "Named for the islands just west of it, this Pacific trench contains Challenger Deep.",
+        "response": "What is the Mariana Trench?"
+      },
+      {
+        "category": "Shape up",
+        "value": 400,
+        "prompt": "A stop sign has eight sides, making it one of these shapes.",
+        "response": "What is an octagon?"
+      },
+      {
+        "category": "Shape up",
+        "value": 800,
+        "prompt": "Cut a square along one diagonal. Each triangle has a 90-degree angle and two angles of this many degrees.",
+        "response": "What is 45 degrees?",
+        "accepted": [
+          "45"
+        ]
+      },
+      {
+        "category": "Shape up",
+        "value": 1200,
+        "prompt": "This solid has six square faces and twelve edges. Many game dice are shaped like one.",
+        "response": "What is a cube?"
+      },
+      {
+        "category": "Shape up",
+        "value": 1600,
+        "prompt": "Divide any circle’s circumference by its diameter and you get this number.",
+        "response": "What is pi?"
+      },
+      {
+        "category": "On stage",
+        "value": 400,
+        "prompt": "When the lights go down, this fabric barrier may rise to reveal the actors.",
+        "response": "What is the curtain?"
+      },
+      {
+        "category": "On stage",
+        "value": 800,
+        "prompt": "An actor waiting just offstage at either side of the set is waiting in these.",
+        "response": "What are the wings?",
+        "accepted": [
+          "wings"
+        ]
+      },
+      {
+        "category": "On stage",
+        "value": 1200,
+        "prompt": "If the lead actor is ill, this performer has rehearsed the part and can step in.",
+        "response": "Who is the understudy?"
+      },
+      {
+        "category": "On stage",
+        "value": 1600,
+        "prompt": "In this kind of speech, a character alone onstage speaks their private thoughts aloud.",
+        "response": "What is a soliloquy?"
+      }
+    ],
+    "doubleTiles": [
+      2,
+      10
+    ]
+  },
+  "final": {
+    "category": "On the map",
+    "prompt": "At the point marked 0 degrees latitude and 0 degrees longitude, you would be floating in this ocean.",
+    "response": "What is the Atlantic Ocean?",
+    "accepted": [
+      "Atlantic"
+    ]
+  }
+}

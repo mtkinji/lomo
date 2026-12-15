@@ -1,0 +1,178 @@
+{
+  "opening": {
+    "clues": [
+      {
+        "category": "Camp kitchen",
+        "value": 200,
+        "prompt": "On a campfire stick, this soft white sweet can become the middle of a s’more.",
+        "response": "What is a marshmallow?"
+      },
+      {
+        "category": "Camp kitchen",
+        "value": 400,
+        "prompt": "This heavy cooking metal gives a classic camp skillet its name, paired with the word “cast.”",
+        "response": "What is iron?"
+      },
+      {
+        "category": "Camp kitchen",
+        "value": 600,
+        "prompt": "A pot with a closely fitting lid that can bake bread under hot coals is often called this two-word oven.",
+        "response": "What is a Dutch oven?"
+      },
+      {
+        "category": "Camp kitchen",
+        "value": 800,
+        "prompt": "Campers at higher elevations may need longer to cook pasta because water boils at a temperature that is this compared with sea level.",
+        "response": "What is lower?",
+        "accepted": [
+          "a lower temperature"
+        ]
+      },
+      {
+        "category": "Mail call",
+        "value": 200,
+        "prompt": "This small adhesive label shows that postage has been paid on a letter.",
+        "response": "What is a stamp?"
+      },
+      {
+        "category": "Mail call",
+        "value": 400,
+        "prompt": "On a U.S. address, the five-digit routing number is called this code.",
+        "response": "What is a ZIP code?",
+        "accepted": [
+          "zip"
+        ]
+      },
+      {
+        "category": "Mail call",
+        "value": 600,
+        "prompt": "This mark stamped across postage often shows the mailing date and city.",
+        "response": "What is a postmark?"
+      },
+      {
+        "category": "Mail call",
+        "value": 800,
+        "prompt": "A collector of postage stamps practices this hobby beginning with P.",
+        "response": "What is philately?"
+      },
+      {
+        "category": "Flower power",
+        "value": 200,
+        "prompt": "This yellow flower turns into a white puff of seeds you can blow away.",
+        "response": "What is a dandelion?"
+      },
+      {
+        "category": "Flower power",
+        "value": 400,
+        "prompt": "This flower is grown from bulbs and famously inspired a 17th-century Dutch trading craze.",
+        "response": "What is a tulip?"
+      },
+      {
+        "category": "Flower power",
+        "value": 600,
+        "prompt": "A sunflower head contains many tiny individual flowers, each called one of these.",
+        "response": "What is a floret?"
+      },
+      {
+        "category": "Flower power",
+        "value": 800,
+        "prompt": "This green leaflike part often protects a flower before its petals open.",
+        "response": "What is a sepal?"
+      }
+    ],
+    "doubleTiles": [
+      9
+    ]
+  },
+  "doubleJeopardy": {
+    "clues": [
+      {
+        "category": "Ocean routes",
+        "value": 400,
+        "prompt": "The Panama Canal links the Atlantic with this other ocean.",
+        "response": "What is the Pacific Ocean?",
+        "accepted": [
+          "Pacific"
+        ]
+      },
+      {
+        "category": "Ocean routes",
+        "value": 800,
+        "prompt": "The Suez Canal connects the Mediterranean Sea to this sea named for a color.",
+        "response": "What is the Red Sea?"
+      },
+      {
+        "category": "Ocean routes",
+        "value": 1200,
+        "prompt": "Ships passing through the Strait of Gibraltar sail between Europe and this continent.",
+        "response": "What is Africa?"
+      },
+      {
+        "category": "Ocean routes",
+        "value": 1600,
+        "prompt": "Sailing east around the southern tip of South America may take you past this cape at the end of the Tierra del Fuego archipelago.",
+        "response": "What is Cape Horn?"
+      },
+      {
+        "category": "Sound check",
+        "value": 400,
+        "prompt": "The highness or lowness of a musical sound is called its what?",
+        "response": "What is pitch?"
+      },
+      {
+        "category": "Sound check",
+        "value": 800,
+        "prompt": "A reflected sound heard again after a delay is one of these.",
+        "response": "What is an echo?"
+      },
+      {
+        "category": "Sound check",
+        "value": 1200,
+        "prompt": "Sound frequency is measured in this unit equal to one cycle per second.",
+        "response": "What is a hertz?",
+        "accepted": [
+          "Hz"
+        ]
+      },
+      {
+        "category": "Sound check",
+        "value": 1600,
+        "prompt": "The distinct quality that lets you tell a flute from a violin playing the same note has this French-derived name.",
+        "response": "What is timbre?"
+      },
+      {
+        "category": "Rock stars",
+        "value": 400,
+        "prompt": "Molten rock beneath Earth’s surface is called this. Once erupted, it is lava.",
+        "response": "What is magma?"
+      },
+      {
+        "category": "Rock stars",
+        "value": 800,
+        "prompt": "A rock formed by cooling lava or magma belongs to this major class.",
+        "response": "What is igneous rock?"
+      },
+      {
+        "category": "Rock stars",
+        "value": 1200,
+        "prompt": "Heat and pressure can transform limestone into this stone used for sculpture.",
+        "response": "What is marble?"
+      },
+      {
+        "category": "Rock stars",
+        "value": 1600,
+        "prompt": "A rock’s resistance to scratching is measured on this mineral hardness scale.",
+        "response": "What is the Mohs scale?"
+      }
+    ],
+    "doubleTiles": [
+      6,
+      10
+    ]
+  },
+  "final": {
+    "category": "By the numbers",
+    "prompt": "A cube with edges three centimeters long has a volume of this many cubic centimeters.",
+    "response": "What is 27?"
+  }
+}

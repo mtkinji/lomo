@@ -9,7 +9,7 @@ const widgetsEnabled = (process.env.KWILT_ENABLE_WIDGETS ?? '').trim() === '1';
 const screenTimeEnabled = (process.env.KWILT_ENABLE_SCREEN_TIME ?? '').trim() === '1';
 const appGroupId = 'group.com.andrewwatanabe.kwilt';
 const microphoneUsageDescription =
-  'Kwilt uses the microphone when you choose voice input or conversation mode in Chat, and for audio notes you choose to record.';
+  'Kwilt uses the microphone when you choose voice input or conversation mode in Chat, record an audio note, or speak an answer in Games.';
 const appFunctionality = 'NSPrivacyCollectedDataTypePurposeAppFunctionality';
 const analytics = 'NSPrivacyCollectedDataTypePurposeAnalytics';
 const personalization = 'NSPrivacyCollectedDataTypePurposeProductPersonalization';
@@ -317,6 +317,10 @@ const config = {
     'expo-web-browser',
     'expo-video',
     'expo-font',
+    ['expo-speech-recognition', {
+      microphonePermission: microphoneUsageDescription,
+      speechRecognitionPermission: 'Kwilt recognizes spoken game answers on this device so it can keep score.',
+    }],
     'expo-secure-store',
     [
       'expo-audio',

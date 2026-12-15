@@ -1,0 +1,178 @@
+{
+  "opening": {
+    "clues": [
+      {
+        "category": "Sweet science",
+        "value": 200,
+        "prompt": "Bees make honey from this sugary liquid in flowers.",
+        "response": "What is nectar?"
+      },
+      {
+        "category": "Sweet science",
+        "value": 400,
+        "prompt": "This sweet liquid comes from boiling down the sap of certain trees, especially sugar maples.",
+        "response": "What is maple syrup?"
+      },
+      {
+        "category": "Sweet science",
+        "value": 600,
+        "prompt": "A stick lowered into a concentrated sugar solution can become coated with these repeating solid shapes in rock candy.",
+        "response": "What are crystals?"
+      },
+      {
+        "category": "Sweet science",
+        "value": 800,
+        "prompt": "Table sugar consists of molecules of this compound, each made from glucose and fructose.",
+        "response": "What is sucrose?"
+      },
+      {
+        "category": "Play ball",
+        "value": 200,
+        "prompt": "A batter hits a fair ball over the outfield fence and can circle all four bases. This hit has what name?",
+        "response": "What is a home run?"
+      },
+      {
+        "category": "Play ball",
+        "value": 400,
+        "prompt": "In basketball, a successful shot from the free-throw line earns this many points.",
+        "response": "What is one?",
+        "accepted": [
+          "1"
+        ]
+      },
+      {
+        "category": "Play ball",
+        "value": 600,
+        "prompt": "In tennis scoring, this word means both players have reached forty.",
+        "response": "What is deuce?"
+      },
+      {
+        "category": "Play ball",
+        "value": 800,
+        "prompt": "In volleyball, this player in a contrasting jersey specializes in back-row defense.",
+        "response": "Who is the libero?"
+      },
+      {
+        "category": "Pocket change",
+        "value": 200,
+        "prompt": "In U.S. coins, four of these add up to a dollar.",
+        "response": "What are quarters?"
+      },
+      {
+        "category": "Pocket change",
+        "value": 400,
+        "prompt": "A U.S. dime is worth this many nickels.",
+        "response": "What is two?"
+      },
+      {
+        "category": "Pocket change",
+        "value": 600,
+        "prompt": "The raised outer edge of a coin’s face is called this, as on a wheel.",
+        "response": "What is the rim?"
+      },
+      {
+        "category": "Pocket change",
+        "value": 800,
+        "prompt": "Someone who studies or collects coins is known by this word beginning with N.",
+        "response": "What is a numismatist?"
+      }
+    ],
+    "doubleTiles": [
+      2
+    ]
+  },
+  "doubleJeopardy": {
+    "clues": [
+      {
+        "category": "Moon missions",
+        "value": 400,
+        "prompt": "This natural satellite is the destination in the names of lunar missions.",
+        "response": "What is the Moon?",
+        "accepted": [
+          "luna"
+        ]
+      },
+      {
+        "category": "Moon missions",
+        "value": 800,
+        "prompt": "An astronaut becomes the first person to step onto the lunar surface in July 1969. Name him.",
+        "response": "Who is Neil Armstrong?",
+        "accepted": [
+          "Armstrong"
+        ]
+      },
+      {
+        "category": "Moon missions",
+        "value": 1200,
+        "prompt": "This U.S. mission number followed “Apollo” on the first crewed Moon landing.",
+        "response": "What is 11?"
+      },
+      {
+        "category": "Moon missions",
+        "value": 1600,
+        "prompt": "On Apollo 11, the landing craft was Eagle. The command module that stayed in lunar orbit had this name.",
+        "response": "What is Columbia?",
+        "accepted": [
+          "command module Columbia"
+        ]
+      },
+      {
+        "category": "Water works",
+        "value": 400,
+        "prompt": "When a puddle dries on a warm day, liquid water changes to vapor by this process.",
+        "response": "What is evaporation?"
+      },
+      {
+        "category": "Water works",
+        "value": 800,
+        "prompt": "Water vapor forming droplets on a cold glass demonstrates this process.",
+        "response": "What is condensation?"
+      },
+      {
+        "category": "Water works",
+        "value": 1200,
+        "prompt": "The land area that drains toward a common river outlet is called a drainage basin or this word beginning with W.",
+        "response": "What is a watershed?"
+      },
+      {
+        "category": "Water works",
+        "value": 1600,
+        "prompt": "Plants release water vapor through pores in their leaves during this process.",
+        "response": "What is transpiration?"
+      },
+      {
+        "category": "Tall tales",
+        "value": 400,
+        "prompt": "This lumberjack of American folklore travels with Babe the Blue Ox.",
+        "response": "Who is Paul Bunyan?"
+      },
+      {
+        "category": "Tall tales",
+        "value": 800,
+        "prompt": "This giant in an English folktale smells the blood of an Englishman after a boy climbs an enormous plant. Name the boy.",
+        "response": "Who is Jack?"
+      },
+      {
+        "category": "Tall tales",
+        "value": 1200,
+        "prompt": "In an Aesop fable, this slow animal beats the hare in a race.",
+        "response": "What is the tortoise?"
+      },
+      {
+        "category": "Tall tales",
+        "value": 1600,
+        "prompt": "This Washington Irving character takes a nap in the Catskills and wakes up twenty years later.",
+        "response": "Who is Rip Van Winkle?"
+      }
+    ],
+    "doubleTiles": [
+      2,
+      7
+    ]
+  },
+  "final": {
+    "category": "Lines of latitude",
+    "prompt": "This imaginary line at about 23.5 degrees north takes its name from a crab constellation.",
+    "response": "What is the Tropic of Cancer?"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "opening": {
+    "clues": [
+      {
+        "category": "Bake sale",
+        "value": 200,
+        "prompt": "This ingredient made by grinding grain forms the base of most bread dough.",
+        "response": "What is flour?"
+      },
+      {
+        "category": "Bake sale",
+        "value": 400,
+        "prompt": "A baker works dough by pushing and folding it with both hands. This action has what name?",
+        "response": "What is kneading?"
+      },
+      {
+        "category": "Bake sale",
+        "value": 600,
+        "prompt": "For a pie crust, the instruction “dock the dough” means prick it with this common eating utensil.",
+        "response": "What is a fork?"
+      },
+      {
+        "category": "Bake sale",
+        "value": 800,
+        "prompt": "The protein network that gives wheat dough its stretchy texture is called this.",
+        "response": "What is gluten?"
+      },
+      {
+        "category": "Island hopping",
+        "value": 200,
+        "prompt": "A piece of land surrounded on all sides by water has this name.",
+        "response": "What is an island?"
+      },
+      {
+        "category": "Island hopping",
+        "value": 400,
+        "prompt": "The Hawaiian Islands lie in this ocean.",
+        "response": "What is the Pacific Ocean?",
+        "accepted": [
+          "Pacific"
+        ]
+      },
+      {
+        "category": "Island hopping",
+        "value": 600,
+        "prompt": "Sicily sits just off the toe of this boot-shaped European country.",
+        "response": "What is Italy?"
+      },
+      {
+        "category": "Island hopping",
+        "value": 800,
+        "prompt": "Indonesia and the Philippines are examples of this geographical term for a group of islands.",
+        "response": "What is an archipelago?"
+      },
+      {
+        "category": "Game pieces",
+        "value": 200,
+        "prompt": "In chess, this piece can jump over its neighbors in an L-shaped move.",
+        "response": "What is a knight?"
+      },
+      {
+        "category": "Game pieces",
+        "value": 400,
+        "prompt": "The dots on dominoes and dice share this short name.",
+        "response": "What are pips?"
+      },
+      {
+        "category": "Game pieces",
+        "value": 600,
+        "prompt": "In a standard deck, the queen who carries a heart belongs to one of this many suits.",
+        "response": "What is four?",
+        "accepted": [
+          "4"
+        ]
+      },
+      {
+        "category": "Game pieces",
+        "value": 800,
+        "prompt": "On a backgammon board, the 24 narrow triangles are called these.",
+        "response": "What are points?"
+      }
+    ],
+    "doubleTiles": [
+      10
+    ]
+  },
+  "doubleJeopardy": {
+    "clues": [
+      {
+        "category": "Bird watch",
+        "value": 400,
+        "prompt": "This bird with a hooked beak and white head appears on the Great Seal of the United States.",
+        "response": "What is a bald eagle?",
+        "accepted": [
+          "bald eagles"
+        ]
+      },
+      {
+        "category": "Bird watch",
+        "value": 800,
+        "prompt": "This group of birds can hover in front of a flower while drinking nectar.",
+        "response": "What are hummingbirds?",
+        "accepted": [
+          "hummingbird"
+        ]
+      },
+      {
+        "category": "Bird watch",
+        "value": 1200,
+        "prompt": "A bird’s stiff outer flight feathers are anchored to its “hand.” They are known as these, as opposed to secondaries.",
+        "response": "What are primaries?"
+      },
+      {
+        "category": "Bird watch",
+        "value": 1600,
+        "prompt": "This brood parasite of European folk clocks often lays its eggs in other birds’ nests.",
+        "response": "What is the common cuckoo?",
+        "accepted": [
+          "cuckoo"
+        ]
+      },
+      {
+        "category": "Number sense",
+        "value": 400,
+        "prompt": "The only even prime number is this one.",
+        "response": "What is two?"
+      },
+      {
+        "category": "Number sense",
+        "value": 800,
+        "prompt": "A recipe for six people calls for three cups of rice. For ten people at the same rate, you need this many cups.",
+        "response": "What is five?"
+      },
+      {
+        "category": "Number sense",
+        "value": 1200,
+        "prompt": "In the sequence 1, 1, 2, 3, 5, 8, each new term is made this way.",
+        "response": "What is adding the previous two terms?",
+        "accepted": [
+          "add the previous two numbers",
+          "add the last two numbers",
+          "add the two previous numbers"
+        ]
+      },
+      {
+        "category": "Number sense",
+        "value": 1600,
+        "prompt": "This smallest positive whole number divisible by both 8 and 12 is their least common multiple.",
+        "response": "What is 24?"
+      },
+      {
+        "category": "Art room",
+        "value": 400,
+        "prompt": "A painter rests a canvas on this upright stand.",
+        "response": "What is an easel?"
+      },
+      {
+        "category": "Art room",
+        "value": 800,
+        "prompt": "Pieces of colored tile or glass arranged to form an image make this kind of artwork.",
+        "response": "What is a mosaic?"
+      },
+      {
+        "category": "Art room",
+        "value": 1200,
+        "prompt": "In painting, an arrangement of objects such as a bowl and fruit is called this two-word subject.",
+        "response": "What is a still life?"
+      },
+      {
+        "category": "Art room",
+        "value": 1600,
+        "prompt": "In linear perspective, parallel train tracks appear to meet at this point on the horizon.",
+        "response": "What is the vanishing point?"
+      }
+    ],
+    "doubleTiles": [
+      5,
+      11
+    ]
+  },
+  "final": {
+    "category": "City landmarks",
+    "prompt": "An iron tower built for the 1889 World’s Fair still stands on the Champ de Mars in this city.",
+    "response": "What is Paris?"
+  }
+}
