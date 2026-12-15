@@ -28,10 +28,10 @@ export function GameShelfScreen({ joinInitiallyOpen = false, initialJoinToken, o
   const capabilityShell = useCapabilityShellOptional();
   const [joinOpen, setJoinOpen] = useState(joinInitiallyOpen);
   const releaseGames = catalogForRelease(false).filter((game) => REMOTE_GAMES_RELEASE_ENABLED || game.id !== 'slanguage');
-  const includeWorkshop = __DEV__ || process.env.EXPO_PUBLIC_GAMES_WORKSHOP === '1';
-  const workshopGames = includeWorkshop
-    ? catalogForRelease(true).filter((game) => game.releaseStatus !== 'ready')
-    : [];
+  const workshop = process.env.EXPO_PUBLIC_GAMES_WORKSHOP;
+  const workshopGames = catalogForRelease(true).filter((game) =>
+    game.releaseStatus !== 'ready' && (__DEV__ || workshop === '1' || (workshop === 'jeopardy' && game.id === 'jeopardy')),
+  );
   const closeJoinDrawer = () => {
     setJoinOpen(false);
     onJoinDrawerClose?.();

@@ -110,6 +110,7 @@
       "extends": "production",
       "env": {
         "KWILT_APP_ENV": "test",
+        "EXPO_PUBLIC_GAMES_WORKSHOP": "jeopardy",
         "POSTHOG_ENABLED": "true",
         "AFFILIATE_RETAILER_TESTING": "1"
       }
@@ -119,6 +120,7 @@
       "node": "22.23.2",
       "env": {
         "KWILT_APP_ENV": "test",
+        "EXPO_PUBLIC_GAMES_WORKSHOP": "jeopardy",
         "POSTHOG_ENABLED": "true",
         "AFFILIATE_RETAILER_TESTING": "1"
       }

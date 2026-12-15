@@ -58,6 +58,23 @@ describe('GameShelfScreen', () => {
     expect(router.push).toHaveBeenCalledWith('/play/jeopardy');
   });
 
+  it('shows only Jeopardy in the internal TestFlight Workshop', () => {
+    const runtime = globalThis as typeof globalThis & { __DEV__: boolean };
+    const dev = runtime.__DEV__;
+    const previous = process.env.EXPO_PUBLIC_GAMES_WORKSHOP;
+    try {
+      runtime.__DEV__ = false;
+      process.env.EXPO_PUBLIC_GAMES_WORKSHOP = 'jeopardy';
+      const screen = render(<GameShelfScreen />);
+      expect(screen.getByRole('button', { name: /Play Jeopardy,/ })).toBeTruthy();
+      expect(screen.queryByText('Common Thread')).toBeNull();
+    } finally {
+      runtime.__DEV__ = dev;
+      if (previous === undefined) delete process.env.EXPO_PUBLIC_GAMES_WORKSHOP;
+      else process.env.EXPO_PUBLIC_GAMES_WORKSHOP = previous;
+    }
+  });
+
   it('opens Oddball from the featured recommendation', () => {
     const screen = render(<GameShelfScreen />);
 
