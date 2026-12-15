@@ -52,6 +52,12 @@ describe('GameShelfScreen', () => {
     expect(screen.getByRole('button', { name: 'Play Oddball' })).toBeTruthy();
   });
 
+  it('opens the shared-phone Jeopardy table from Workshop', () => {
+    const screen = render(<GameShelfScreen />);
+    fireEvent.press(screen.getByRole('button', { name: /Play Jeopardy, 2 to 6 players/ }));
+    expect(router.push).toHaveBeenCalledWith('/play/jeopardy');
+  });
+
   it('opens Oddball from the featured recommendation', () => {
     const screen = render(<GameShelfScreen />);
 

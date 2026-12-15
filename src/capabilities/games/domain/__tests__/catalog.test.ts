@@ -1,15 +1,15 @@
 import { basicDiceUtility, catalogForRelease, gameCatalog } from '../catalog';
 
 describe('game catalog', () => {
-  it('contains twelve unique shared games in development', () => {
-    expect(gameCatalog).toHaveLength(12);
-    expect(new Set(gameCatalog.map((game) => game.id)).size).toBe(12);
+  it('contains thirteen unique shared games in development', () => {
+    expect(gameCatalog).toHaveLength(13);
+    expect(new Set(gameCatalog.map((game) => game.id)).size).toBe(13);
     expect(gameCatalog.every((game) => game.minPlayers >= 2)).toBe(true);
   });
 
-  it('keeps Bank and Farkle on Tumble and routes nine connection games separately', () => {
+  it('keeps Bank and Farkle on Tumble and routes ten connection games separately', () => {
     expect(gameCatalog.filter((game) => game.route.kind === 'tumble').map((game) => game.id)).toEqual(['bank', 'farkle']);
-    expect(gameCatalog.filter((game) => game.route.kind === 'connection')).toHaveLength(9);
+    expect(gameCatalog.filter((game) => game.route.kind === 'connection')).toHaveLength(10);
   });
 
   it('keeps Stitch Five in Workshop on its own local route', () => {
@@ -58,7 +58,7 @@ describe('game catalog', () => {
       'bank', 'farkle', 'same-page', 'family-forecast',
       'pass-pattern', 'doodle-bridge',
     ]);
-    expect(workshop.map((game) => game.id)).toEqual(['common-thread', 'object-quest', 'story-relay', 'clue-circle', 'slanguage', 'stitch-five']);
+    expect(workshop.map((game) => game.id)).toEqual(['common-thread', 'object-quest', 'story-relay', 'clue-circle', 'jeopardy', 'slanguage', 'stitch-five']);
     expect(gameCatalog.every((game) => game.durationMinutes[0] > 0 && game.energy.length > 0)).toBe(true);
   });
 });

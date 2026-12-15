@@ -7,6 +7,7 @@ export type ConnectionGameId =
   | 'pass-pattern'
   | 'doodle-bridge'
   | 'clue-circle'
+  | 'jeopardy'
   | 'slanguage';
 
 export type CatalogGameId = 'bank' | 'farkle' | 'stitch-five' | ConnectionGameId;
@@ -42,6 +43,12 @@ const acceptedGameCatalog: GameDefinition[] = [
   { id: 'pass-pattern', title: 'Pass the Pattern', promise: 'Remember the rhythm. Add one more beat.', minPlayers: 2, maxPlayers: 6, accent: '#F29AAB', mark: '••', route: { kind: 'connection', gameId: 'pass-pattern' }, remotePath: 'Versioned event sequence delivered to the active player.', durationMinutes: [5, 10], energy: 'lively', releaseStatus: 'ready' },
   { id: 'doodle-bridge', title: 'Doodle Bridge', promise: 'Add a few lines. Make one picture together.', minPlayers: 2, maxPlayers: 6, accent: '#E5C957', mark: '〰', route: { kind: 'connection', gameId: 'doodle-bridge' }, remotePath: 'Turn-based synchronized vector strokes in a private room.', durationMinutes: [10, 15], energy: 'creative', releaseStatus: 'ready' },
   { id: 'clue-circle', title: 'Clue Circle', promise: 'Wear the clue. Race the clock together.', minPlayers: 2, maxPlayers: 6, accent: '#66B8D0', mark: '◎', route: { kind: 'connection', gameId: 'clue-circle' }, remotePath: 'Timed finder turns with motion events and private targets.', durationMinutes: [5, 10], energy: 'lively', releaseStatus: 'playtest' },
+  {
+    id: 'jeopardy', title: 'Jeopardy', promise: 'Pick a category. Answer in the form of a question.',
+    minPlayers: 2, maxPlayers: 6, accent: '#F8CF52', mark: '▦',
+    route: { kind: 'connection', gameId: 'jeopardy' }, remotePath: 'One shared phone with a host calling on players.',
+    durationMinutes: [10, 20], energy: 'lively', releaseStatus: 'playtest',
+  },
 ];
 
 export const slanguageLearningReleaseEnabled = __DEV__ || process.env.EXPO_PUBLIC_SLANGUAGE_LEARNING_RELEASE === '1';

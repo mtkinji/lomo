@@ -127,6 +127,27 @@ describe('ConnectionGameScreen', () => {
     ['clue-circle', 'Clue Circle', /Phone on forehead/],
   ] as const;
 
+  it('seats guests, hides the Jeopardy response until the host calls a player, and scores a rebound', () => {
+    mockGameId = 'jeopardy';
+    const screen = render(<ConnectionGameScreen />);
+    launchLocalGame(screen);
+    const press = (name: string) => fireEvent.press(screen.getByRole('button', { name }));
+    press('Night sky, 200 points');
+    expect(screen.queryByText('What is the Sun?')).toBeNull();
+    press('Call on Player 1');
+    expect(screen.getByText('What is the Sun?')).toBeTruthy();
+    press('Incorrect');
+    expect(screen.queryByText('What is the Sun?')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Call on Player 1' })).toBeNull();
+    press('Call on Player 2');
+    press('Correct');
+    press('Back to board');
+    expect(screen.getByText('Player 2 picks')).toBeTruthy();
+    expect(screen.getByLabelText('Player 1, -200 points')).toBeTruthy();
+    expect(screen.getByLabelText('Player 2, 200 points')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Night sky, 200 points, played' })).toBeDisabled();
+  });
+
   it('opens Oddball with three seats because scores and the public marker belong to players', () => {
     mockGameId = 'same-page';
     const screen = render(<ConnectionGameScreen />);

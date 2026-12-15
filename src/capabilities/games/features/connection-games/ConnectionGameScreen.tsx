@@ -9,6 +9,7 @@ import { GamePlayerSetup } from '@/src/capabilities/games/features/setup/GamePla
 import { PromptConnectionGame } from './PromptConnectionGames';
 import { PassPatternGame } from './PassPatternGame';
 import { DoodleBridgeGame } from './DoodleBridgeGame';
+import { JeopardyGame } from './JeopardyGame';
 import { ClueCircleGame } from './ClueCircleGame';
 import { ShowOfHandsGame } from './OnePlanGame';
 import { SlanguageStartScreen } from './SlanguageStartScreen';
@@ -137,6 +138,7 @@ export function ConnectionGameScreen() {
 }
 
 function GameBody({ gameId, players, soundEnabled, onClueCorrect, onCluePass, onGestureActiveChange }: { gameId: NonNullable<ReturnType<typeof findConnectionGame>>['id']; players: string[]; soundEnabled: boolean; onClueCorrect: () => void; onCluePass: () => void; onGestureActiveChange: (active: boolean) => void }) {
+  if (gameId === 'jeopardy') return <JeopardyGame players={players} />;
   if (gameId === 'same-page') return <ShowOfHandsGame players={players} soundEnabled={soundEnabled} />;
   if (gameId === 'pass-pattern') return <PassPatternGame players={players} soundEnabled={soundEnabled} />;
   if (gameId === 'doodle-bridge') return <DoodleBridgeGame players={players} onGestureActiveChange={onGestureActiveChange} />;
