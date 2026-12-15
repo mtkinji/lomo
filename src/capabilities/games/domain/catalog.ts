@@ -47,7 +47,7 @@ const acceptedGameCatalog: GameDefinition[] = [
     id: 'jeopardy', title: 'Jeopardy', promise: 'Pick a category. Answer in the form of a question.',
     minPlayers: 2, maxPlayers: 6, accent: '#F8CF52', mark: '▦',
     route: { kind: 'connection', gameId: 'jeopardy' }, remotePath: 'One shared phone with a host calling on players.',
-    durationMinutes: [10, 20], energy: 'lively', releaseStatus: 'playtest',
+    durationMinutes: [20, 35], energy: 'lively', releaseStatus: 'playtest',
   },
 ];
 

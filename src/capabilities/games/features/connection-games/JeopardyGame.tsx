@@ -10,13 +10,17 @@ import { PlayCard } from './ConnectionGameFrame';
 export function JeopardyGame({ players }: { players: string[] }) {
   const [game, dispatch] = useReducer(jeopardyReducer, players.length, createJeopardy);
   const { turn, scores, picker } = game;
-  const board = jeopardyBoards[game.board];
+  const episode = jeopardyBoards[game.board];
+  const board = episode[game.round];
+  const secondRound = game.round === 'doubleJeopardy';
+  const lastTile = game.used.length + 1 === board.clues.length;
   const clue = 'tile' in turn ? board.clues[turn.tile] : null;
 
   function stage() {
     switch (turn.phase) {
       case 'board':
         return <>
+          {secondRound && <Text accessibilityRole="header" style={styles.roundTitle}>Double Jeopardy</Text>}
           <Text accessibilityRole="header" style={styles.title}>{players[picker]} picks</Text>
           <View style={styles.board}>
             {[...new Set(board.clues.map(c => c.category))].map(category =>
@@ -37,7 +41,9 @@ export function JeopardyGame({ players }: { players: string[] }) {
                 })}
               </View>)}
           </View>
-          {game.used.length === 0 && <Text style={styles.hint}>One person hosts. Pick a category and value, then raise a hand to answer in the form of a question.</Text>}
+          {game.used.length === 0 && <Text style={styles.hint}>{secondRound
+            ? 'Clues are worth double. Two Daily Doubles are hidden on this board.'
+            : 'One person hosts. Pick a category and value, then raise a hand to answer in the form of a question.'}</Text>}
         </>;
       case 'double':
       case 'wagers': {
@@ -46,7 +52,7 @@ export function JeopardyGame({ players }: { players: string[] }) {
         const limit = daily ? doubleLimit(game) : scores[player];
         const amounts = [...new Set([daily ? 100 : 0, Math.floor(limit / 2), limit])];
         return <>
-          <PlayCard eyebrow={daily ? 'DAILY DOUBLE' : 'FINAL JEOPARDY'} title={daily ? clue?.category : board.final.category}
+          <PlayCard eyebrow={daily ? 'DAILY DOUBLE' : 'FINAL JEOPARDY'} title={daily ? clue?.category : episode.final.category}
             copy={daily ? 'Only the picker answers this one. Choose your wager before reading the clue.' : 'Players with positive scores each lock in a wager before the clue.'} />
           <Text style={styles.title}>{players[player]}’s wager</Text>
           <View style={styles.actions}>{amounts.map(amount =>
@@ -72,18 +78,18 @@ export function JeopardyGame({ players }: { players: string[] }) {
       case 'resolved':
         return <>
           <PlayCard eyebrow={clue?.category} title={clue?.response} />
-          <GameButton onPress={() => dispatch({ type: 'next' })}>{game.used.length + 1 < board.clues.length ? 'Back to board' : 'Finish board'}</GameButton>
+          <GameButton onPress={() => dispatch({ type: 'next' })}>{lastTile && !secondRound ? 'Start Double Jeopardy' : lastTile ? 'Finish board' : 'Back to board'}</GameButton>
         </>;
       case 'final':
         return <>
-          <PlayCard eyebrow={`FINAL JEOPARDY · ${board.final.category}`} title={board.final.prompt}
+          <PlayCard eyebrow={`FINAL JEOPARDY · ${episode.final.category}`} title={episode.final.prompt}
             copy="Have each finalist write down an answer or quietly tell the host. Reveal once everyone has answered." />
           <GameButton onPress={() => dispatch({ type: 'revealFinal' })}>Reveal final response</GameButton>
         </>;
       case 'judgingFinal': {
         const player = game.wagers.findIndex(amount => amount !== null);
         return <>
-          <PlayCard eyebrow="FINAL RESPONSE" title={board.final.response} copy={`Did ${players[player]} get it? Wagered ${game.wagers[player]} points.`} />
+          <PlayCard eyebrow="FINAL RESPONSE" title={episode.final.response} copy={`Did ${players[player]} get it? Wagered ${game.wagers[player]} points.`} />
           <Judgment onJudge={correct => dispatch({ type: 'judgeFinal', player, correct })} />
         </>;
       }
@@ -118,6 +124,7 @@ function Judgment({ onJudge }: { onJudge: (correct: boolean) => void }) {
 const { colors, type } = gamesTheme;
 const styles = StyleSheet.create({
   table: { width: '100%', maxWidth: 820, alignSelf: 'center', gap: 14 },
+  roundTitle: { textAlign: 'center', fontFamily: type.display, color: colors.felt, fontSize: 20 },
   title: { textAlign: 'center', fontFamily: type.display, color: colors.ink, fontSize: 25 },
   hint: { textAlign: 'center', fontFamily: type.body, color: colors.ink, fontSize: 16 },
   board: { flexDirection: 'row', gap: 5, padding: 6, borderRadius: 18, backgroundColor: colors.feltDark },
