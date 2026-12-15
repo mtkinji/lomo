@@ -1,4 +1,4 @@
-import { createJeopardy, jeopardyReducer as act, winners, type JeopardyState } from '../jeopardy';
+import { activeJeopardyBoard, createJeopardy, jeopardyReducer as act, winners, type JeopardyState } from '../jeopardy';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isJeopardyEpisode, type JeopardyEpisode } from '../jeopardyBoards';
@@ -14,20 +14,37 @@ const jeopardyBoards = packs.map((id): JeopardyEpisode => {
 
 const first = () => createJeopardy(2, jeopardyBoards[0]);
 const clue = (s: JeopardyState, tile = 0) => act(s, { type: 'pick', tile });
-const call = (s: JeopardyState, player: number) => act(s, { type: 'call', player });
-const judge = (s: JeopardyState, correct: boolean) => act(s, { type: 'judge', correct });
 const next = (s: JeopardyState) => act(s, { type: 'next' });
+const pass = (s: JeopardyState) => {
+  if (s.turn.phase !== 'judging') throw new Error('Expected an active answer');
+  return act(s, { type: 'pass', player: s.turn.player });
+};
+const answer = (s: JeopardyState, player: number, text: string) => act(s, { type: 'answer', player, text });
+const correct = (s: JeopardyState) => {
+  if (s.turn.phase !== 'judging') throw new Error('Expected an active answer');
+  return answer(s, s.turn.player, activeJeopardyBoard(s).clues[s.turn.tile].response);
+};
 
-it('deducts a miss once, permits a rebound, and gives the scorer board control', () => {
-  let s = judge(call(clue(first()), 0), false);
+it('hands a missed clue to the next seat and ignores repeat submissions from the previous seat', () => {
+  let s = answer(clue(first()), 0, 'wrong');
   expect(s.scores).toEqual([-200, 0]);
-  expect(call(s, 0)).toBe(s);
-  expect(judge(s, false)).toBe(s);
-  s = next(judge(call(s, 1), true));
+  expect(s.turn).toMatchObject({ phase: 'judging', player: 1 });
+  expect(answer(s, 0, 'wrong')).toBe(s);
+  s = next(correct(s));
   expect(s.scores).toEqual([-200, 200]);
   expect(s.picker).toBe(1);
   expect(clue(s)).toBe(s);
   expect(clue(s, -1)).toBe(s);
+});
+
+it('lets each seat pass once for free, wrapping around from the picker', () => {
+  let s = clue({ ...createJeopardy(3, jeopardyBoards[0]), picker: 2 });
+  for (const player of [2, 0, 1]) {
+    expect(s.turn).toMatchObject({ phase: 'judging', player });
+    s = pass(s);
+  }
+  expect(s.turn.phase).toBe('resolved');
+  expect(s.scores).toEqual([0, 0, 0]);
 });
 
 it('resolves a Daily Double exclusively for the picker, including a wager above their score', () => {
@@ -37,8 +54,9 @@ it('resolves a Daily Double exclusively for the picker, including a wager above 
   expect(act(opened, { type: 'stake', player: 1, amount: 200 })).toBe(opened);
   expect(act(opened, { type: 'stake', player: 0, amount: 10000 })).toBe(opened);
   const reading = act(opened, { type: 'stake', player: 0, amount: 800 });
-  expect(call(reading, 1)).toBe(reading);
-  const scored = judge(call(reading, 0), false);
+  expect(answer(reading, 1, 'wrong')).toBe(reading);
+  expect(pass(reading).scores).toEqual([-800, 0]);
+  const scored = answer(reading, 0, 'wrong');
   expect(scored.scores).toEqual([-800, 0]);
   expect(scored.turn.phase).toBe('resolved');
 });
@@ -46,7 +64,9 @@ it('resolves a Daily Double exclusively for the picker, including a wager above 
 function lastClue(scores: number[], round: 'opening' | 'doubleJeopardy' = 'opening') {
   const used = jeopardyBoards[0][round].clues.slice(1).map((_, i) => i + 1);
   const s = { ...createJeopardy(scores.length, jeopardyBoards[0]), scores, used, round };
-  return next(act(clue(s), { type: 'pass' }));
+  let pending = clue(s);
+  while (pending.turn.phase === 'judging') pending = pass(pending);
+  return next(pending);
 }
 
 it('opens Double Jeopardy with carried scores, a clean board and control for the trailing seat', () => {
@@ -56,7 +76,7 @@ it('opens Double Jeopardy with carried scores, a clean board and control for the
   expect(second.scores).toEqual([600, -200]);
   expect(second.used).toEqual([]);
   expect(second.picker).toBe(1);
-  expect(judge(call(clue(second), 1), true).scores).toEqual([600, 200]);
+  expect(correct(clue(second)).scores).toEqual([600, 200]);
 });
 
 it('continues even when all players are below zero, breaking a last-place tie by seat order', () => {
@@ -66,15 +86,16 @@ it('continues even when all players are below zero, breaking a last-place tie by
 });
 
 it('gives a tied trailing player the first pick if they answered more recently', () => {
-  let s = next(judge(call(clue(createJeopardy(3, jeopardyBoards[0])), 1), true));
-  s = next(judge(call(clue(s, 4), 2), true));
-  s = next(judge(call(clue(s, 1), 0), true));
+  let s = next(correct(pass(clue(createJeopardy(3, jeopardyBoards[0])))));
+  s = next(correct(pass(clue(s, 4))));
+  s = next(correct(pass(clue(s, 1))));
   for (const tile of [2, 3, 5, 6, 7, 8, 9, 10, 11]) {
     let reading = clue(s, tile);
     if (reading.turn.phase === 'double') {
       reading = act(reading, { type: 'stake', player: s.picker, amount: 100 });
     }
-    s = next(act(reading, { type: 'pass' }));
+    while (reading.turn.phase === 'judging') reading = pass(reading);
+    s = next(reading);
   }
   expect(s.scores).toEqual([300, 200, 200]);
   expect(s.picker).toBe(2);
@@ -87,9 +108,9 @@ it('offers both second-round Daily Doubles at the current board maximum or the p
     expect(opened.turn.phase).toBe('double');
     expect(act(opened, { type: 'stake', player: 1, amount: 1601 })).toBe(opened);
     const wagered = act(opened, { type: 'stake', player: 1, amount: 1600 });
-    expect(judge(call(wagered, 1), true).scores).toEqual([3200, 1500]);
+    expect(correct(wagered).scores).toEqual([3200, 1500]);
     const leader = clue({ ...second, picker: 0 }, tile);
-    expect(act(leader, { type: 'stake', player: 0, amount: 3200 }).turn.phase).toBe('reading');
+    expect(act(leader, { type: 'stake', player: 0, amount: 3200 }).turn.phase).toBe('judging');
   }
 });
 
@@ -97,13 +118,13 @@ it('offers a single shared final clue and scores one spoken attempt per player',
   let s = lastClue([400, 200, -200], 'doubleJeopardy');
   expect(s.turn.phase).toBe('finalChoice');
   s = act(s, { type: 'playFinal' });
-  expect(s.turn.phase).toBe('reading');
-  s = act(call(s, 0), { type: 'answer', text: 'Pacific Ocean' });
+  expect(s.turn.phase).toBe('judging');
+  s = answer(s, 0, 'Pacific Ocean');
   expect(s.scores).toEqual([-1200, 200, -200]);
-  expect(call(s, 0)).toBe(s);
-  s = act(call(s, 2), { type: 'answer', text: 'What is the Atlantic Ocean?' });
+  expect(answer(s, 0, 'Atlantic Ocean')).toBe(s);
+  s = answer(pass(s), 2, 'What is the Atlantic Ocean?');
   expect(s.scores).toEqual([-1200, 200, 1400]);
-  expect(act(s, { type: 'answer', text: 'Atlantic Ocean' })).toBe(s);
+  expect(answer(s, 2, 'Atlantic Ocean')).toBe(s);
   expect(next(s).turn.phase).toBe('finished');
 });
 

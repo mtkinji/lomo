@@ -16,7 +16,7 @@ last_updated: 2026-12-14
 
 ## Context and target audience
 
-Maya has family around the table and one phone. She wants to read clues aloud and call on players while Kwilt remembers which clues are left and who has control. Andrew selected this format from shared-phone, phone-per-player, and solo play.
+Maya has family around the table and one phone. She wants to read clues aloud while Kwilt tracks turns, scores and the remaining clues. Andrew selected this format from shared-phone, phone-per-player, and solo play.
 
 ## Representative persona and hero JTBD
 
@@ -24,15 +24,15 @@ Maya wants an easy way to enjoy being together. In her words, “Let me host too
 
 ## Aspirational design challenge and job flow step
 
-How might one host keep a fast-moving trivia game fair while everyone can still see what they can pick? The shared-play step in Maya’s job flow is scored 3/5. The first observation is whether a host can score a miss, call on another player, and resume the board unaided.
+How might one host keep a fast-moving trivia game fair while everyone can still see what they can pick? The shared-play step in Maya’s job flow is scored 3/5. The first observation is whether the next player knows when to answer after a miss and who picks the next clue.
 
 ## Design and spec refinement
 
-The Games Workshop opens the usual guest setup for two to six players or teams. The host operates the phone. Three category columns with four increasing values fit a small screen. The picker names a tile. Players raise hands and respond in the form of a question. The host selects the speaker. The player taps Speak answer, checks what the phone heard, and locks it in. Kwilt compares the response against the clue’s accepted answers. An accessible text field supports corrections and phones without an English on-device speech model. A miss subtracts points and gives each remaining player one chance. A correct responder chooses next. If everyone passes or misses, control stays with the picker.
+The Games Workshop opens the standard saved-player and guest picker for two to six players or teams. This is the only player selection in a game. The host operates the phone. Three category columns with four increasing values fit a small screen. The player with board control chooses a tile and answers first. Kwilt shows whose turn it is. The player taps Speak answer, checks what the phone heard, and locks it in. Kwilt compares the response against the clue’s accepted answers. An accessible text field supports corrections and phones without an English on-device speech model. A miss subtracts points. A miss or pass automatically moves to the next seat, with one attempt per player. Passing is free on an ordinary clue and forfeits the wager on a Daily Double. A correct responder chooses next. If everyone passes or misses, control stays with the picker.
 
 Each game has two 12-clue boards. The opening round has one Daily Double. Double Jeopardy introduces three fresh categories, values of 400, 800, 1,200 and 1,600 points, and two hidden Daily Doubles for the picker alone. Scores carry over. The lowest-scoring seat picks first. Ties go to the tied player who most recently answered correctly, with seating order deciding if none did. A Daily Double permits a wager up to the greater of the picker’s score and the highest value on the current board.
 
-After the second board, the host can finish at the current scores or play one public 1,600-point clue. Every seat is eligible. A miss costs 1,600 points and leaves the clue open to the remaining players. Screen sharing works throughout the round. Tied top scores share the win.
+After the second board, the host can finish at the current scores or play one public 1,600-point clue. The player with board control goes first. Each remaining seat gets one turn in order after a miss or pass. A miss costs 1,600 points and leaves the clue open to the remaining players. Screen sharing works throughout the round. Tied top scores share the win.
 
 A blue board, gold values and a two-sided flip distinguish the selected clue and the scored response. Reduce Motion shows the card face immediately. An incorrect response stays hidden during rebounds.
 

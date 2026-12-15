@@ -140,14 +140,16 @@ describe('ConnectionGameScreen', () => {
     await screen.findByText('Player 1 picks');
     const press = (name: string) => fireEvent.press(screen.getByRole('button', { name }));
     press('Night sky, 200 points');
-    press('Call on Player 1');
+    expect(screen.queryByText('Change players')).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Call on / })).toBeNull();
+    expect(screen.getByText('Player 1’s answer')).toBeTruthy();
     expect(screen.queryByText('What is the Sun?')).toBeNull();
     press('Type answer');
     fireEvent.changeText(screen.getByLabelText('Your answer'), 'Moon');
     press('Lock in answer');
     expect(screen.queryByText('What is the Sun?')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Call on Player 1' })).toBeNull();
-    press('Call on Player 2');
+    expect(screen.getByText('Player 2’s answer')).toBeTruthy();
     press('Type answer');
     fireEvent.changeText(screen.getByLabelText('Your answer'), 'What is the sun?');
     press('Lock in answer');

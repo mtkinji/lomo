@@ -10,7 +10,7 @@ import { KwiltGamesLockup } from '@/src/capabilities/games/ui/KwiltGamesLockup';
 import { KeyboardSafeScrollView } from '@/src/capabilities/games/ui/KeyboardSafeScrollView';
 import { backToGames } from '@/src/capabilities/games/navigation/backToGames';
 
-export function ConnectionGameFrame({ title, promise, children, onRestart, soundEnabled, onToggleSound, playing = false, compactPlayChrome = false, showHeading = true, gameHeader = false, gameMark, scrollEnabled = true }: { title: string; promise: string; children: ReactNode; onRestart?: () => void; soundEnabled?: boolean; onToggleSound?: () => void; playing?: boolean; compactPlayChrome?: boolean; showHeading?: boolean; gameHeader?: boolean; gameMark?: string; scrollEnabled?: boolean }) {
+export function ConnectionGameFrame({ title, promise, children, onRestart, soundEnabled, onToggleSound, playing = false, compactPlayChrome = false, showHeading = true, gameHeader = false, gameMark, scrollEnabled = true }: { title: string; promise: string; children: ReactNode; onRestart?: () => void; soundEnabled?: boolean; onToggleSound?: () => void; playing?: boolean; compactPlayChrome?: boolean; showHeading?: boolean; gameHeader?: boolean; gameMark?: ReactNode; scrollEnabled?: boolean }) {
   const { width, height } = useWindowDimensions();
   const presenting = playing && width > height;
   const compact = presenting || compactPlayChrome;
@@ -18,7 +18,14 @@ export function ConnectionGameFrame({ title, promise, children, onRestart, sound
     <SafeAreaView accessibilityViewIsModal style={[styles.safe, compact ? styles.safePresenting : null]}>
       <View style={[styles.topbar, compact ? styles.topbarPresenting : null]}>
         <Pressable accessibilityRole="button" accessibilityLabel="Back to games" onPress={() => backToGames(router)} style={styles.iconButton}><ArrowLeft size={22} color={gamesTheme.colors.ink} /></Pressable>
-        <View pointerEvents="none" style={styles.centerTitle}>{compact || gameHeader ? <View accessible accessibilityRole="header" accessibilityLabel={`${title} game`} style={styles.gameTitleLockup}>{gameMark ? <Text style={styles.gameMark}>{gameMark}</Text> : null}<Text style={styles.presentingTitle}>{title}</Text></View> : <KwiltGamesLockup compact />}</View>
+        <View pointerEvents="none" style={styles.centerTitle}>
+          {compact || gameHeader ? (
+            <View accessible accessibilityRole="header" accessibilityLabel={`${title} game`} style={styles.gameTitleLockup}>
+              {typeof gameMark === 'string' ? <Text style={styles.gameMark}>{gameMark}</Text> : gameMark}
+              <Text style={styles.presentingTitle}>{title}</Text>
+            </View>
+          ) : <KwiltGamesLockup compact />}
+        </View>
         <View style={styles.topActions}>
           {onToggleSound && soundEnabled != null ? <Pressable accessibilityRole="button" accessibilityLabel={soundEnabled ? 'Turn sound off' : 'Turn sound on'} onPress={onToggleSound} style={styles.iconButton}>{soundEnabled ? <Volume2 size={20} color={gamesTheme.colors.ink} /> : <VolumeX size={20} color={gamesTheme.colors.ink} />}</Pressable> : null}
           {onRestart ? <Pressable accessibilityRole="button" accessibilityLabel={`Restart ${title}`} onPress={onRestart} style={styles.iconButton}><RotateCcw size={20} color={gamesTheme.colors.ink} /></Pressable> : null}

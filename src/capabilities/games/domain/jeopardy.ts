@@ -2,12 +2,10 @@ import type { JeopardyEpisode } from './jeopardyBoards';
 
 import { matchesJeopardyAnswer } from './jeopardyAnswers';
 
-type OpenClue = { tile: number; tried: number[]; stake?: number };
 type Turn =
   | { phase: 'board' | 'finalChoice' | 'finished' }
   | { phase: 'double' | 'resolved'; tile: number }
-  | ({ phase: 'reading' } & OpenClue)
-  | ({ phase: 'judging'; player: number } & OpenClue);
+  | { phase: 'judging'; tile: number; player: number; attempt: number; stake?: number };
 
 export type JeopardyState = {
   episode: JeopardyEpisode;
@@ -22,11 +20,10 @@ export type JeopardyState = {
 
 type Action =
   | { type: 'pick'; tile: number }
-  | { type: 'call'; player: number }
-  | { type: 'judge'; correct: boolean }
+  | { type: 'pass'; player: number }
   | { type: 'stake'; player: number; amount: number }
-  | { type: 'answer'; text: string }
-  | { type: 'next' | 'pass' | 'playFinal' | 'skipFinal' };
+  | { type: 'answer'; player: number; text: string }
+  | { type: 'next' | 'playFinal' | 'skipFinal' };
 
 export function createJeopardy(players: number, episode: JeopardyEpisode): JeopardyState {
   return {
@@ -63,37 +60,30 @@ export function jeopardyReducer(state: JeopardyState, action: Action): JeopardyS
     case 'pick': {
       const { tile } = action;
       if (turn.phase !== 'board' || !board.clues[tile] || state.used.includes(tile)) return state;
-      return { ...state, verdict: undefined, turn: board.doubleTiles.includes(tile) ? { phase: 'double', tile } : { phase: 'reading', tile, tried: [] } };
-    }
-    case 'call': {
-      const { player } = action;
-      if (turn.phase !== 'reading' || scores[player] === undefined || turn.tried.includes(player)) return state;
-      if (turn.stake !== undefined && player !== picker) return state;
-      return { ...state, turn: { ...turn, phase: 'judging', player } };
-    }
-    case 'answer': {
-      if (turn.phase !== 'judging' || !action.text.trim()) return state;
-      const clue = board.clues[turn.tile];
-      return jeopardyReducer(state, { type: 'judge', correct: matchesJeopardyAnswer(clue.response, action.text, clue.accepted) });
-    }
-    case 'judge': {
-      if (turn.phase !== 'judging') return state;
-      const { player, tried, stake, tile } = turn;
-      const value = stake ?? board.clues[tile].value;
-      const rebound = !action.correct && stake === undefined && tried.length + 1 < scores.length;
-      return {
-        ...state, scores: adjust(scores, player, action.correct ? value : -value),
-        verdict: { player, change: action.correct ? value : -value },
-        lastCorrectClueIndex: action.correct && state.round === 'opening'
-          ? state.lastCorrectClueIndex.map((count, index) => index === player ? state.used.length : count)
-          : state.lastCorrectClueIndex,
-        picker: action.correct ? player : picker,
-        turn: rebound ? { phase: 'reading', tile, tried: [...tried, player] } : { phase: 'resolved', tile },
-      };
+      return { ...state, verdict: undefined, turn: board.doubleTiles.includes(tile) ? { phase: 'double', tile } : { phase: 'judging', tile, player: picker, attempt: 1 } };
     }
     case 'pass':
-      if (turn.phase !== 'reading') return state;
-      return { ...state, scores: adjust(scores, picker, -(turn.stake ?? 0)), verdict: turn.stake ? { player: picker, change: -turn.stake } : undefined, turn: { phase: 'resolved', tile: turn.tile } };
+    case 'answer': {
+      if (turn.phase !== 'judging' || action.player !== turn.player) return state;
+      if (action.type === 'answer' && !action.text.trim()) return state;
+      const { player, stake, tile, attempt } = turn;
+      const clue = board.clues[tile];
+      const correct = action.type === 'answer' && matchesJeopardyAnswer(clue.response, action.text, clue.accepted);
+      const value = stake ?? clue.value;
+      const change = correct ? value : action.type === 'pass' ? -(stake ?? 0) : -value;
+      const rebound = !correct && stake === undefined && attempt < scores.length;
+      return {
+        ...state, scores: change ? adjust(scores, player, change) : scores,
+        verdict: change ? { player, change } : undefined,
+        lastCorrectClueIndex: correct && state.round === 'opening'
+          ? state.lastCorrectClueIndex.map((count, index) => index === player ? state.used.length : count)
+          : state.lastCorrectClueIndex,
+        picker: correct ? player : picker,
+        turn: rebound
+          ? { phase: 'judging', tile, player: (player + 1) % scores.length, attempt: attempt + 1 }
+          : { phase: 'resolved', tile },
+      };
+    }
     case 'next': {
       if (turn.phase !== 'resolved') return state;
       if (state.round === 'final') return { ...state, turn: { phase: 'finished' } };
@@ -113,13 +103,13 @@ export function jeopardyReducer(state: JeopardyState, action: Action): JeopardyS
       const { player, amount } = action;
       if (!Number.isInteger(amount)) return state;
       if (turn.phase === 'double' && player === picker && amount >= 1 && amount <= doubleLimit(state)) {
-        return { ...state, turn: { phase: 'reading', tile: turn.tile, tried: [], stake: amount } };
+        return { ...state, turn: { phase: 'judging', tile: turn.tile, player: picker, attempt: 1, stake: amount } };
       }
       return state;
     }
     case 'playFinal':
       return turn.phase === 'finalChoice'
-        ? { ...state, round: 'final', used: [], verdict: undefined, turn: { phase: 'reading', tile: 0, tried: [] } }
+        ? { ...state, round: 'final', used: [], verdict: undefined, turn: { phase: 'judging', tile: 0, player: picker, attempt: 1 } }
         : state;
     case 'skipFinal':
       return turn.phase === 'finalChoice' ? { ...state, turn: { phase: 'finished' } } : state;

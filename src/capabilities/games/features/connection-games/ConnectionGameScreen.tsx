@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { router, useLocalSearchParams } from '@/src/capabilities/games/navigation/gamesRouter';
 import { Text } from 'react-native';
+import { Grid3X3 } from 'lucide-react-native';
 import { findConnectionGame } from '@/src/capabilities/games/domain/catalog';
 import { gamesTheme } from '@/src/capabilities/games/theme/gamesTheme';
 import { GameButton } from '@/src/capabilities/games/ui/GameButton';
@@ -89,7 +90,7 @@ export function ConnectionGameScreen() {
     playing={started}
     compactPlayChrome={started && oddball}
     gameHeader
-    gameMark={game.mark}
+    gameMark={game.id === 'jeopardy' ? <Grid3X3 size={18} color={gamesTheme.colors.ink} /> : game.mark}
     showHeading={false}
     onRestart={started ? () => setSessionKey((value) => value + 1) : undefined}
     scrollEnabled={!gameGestureActive}
@@ -133,7 +134,7 @@ export function ConnectionGameScreen() {
         onCluePass={() => { void feedback.skip(); }}
         onGestureActiveChange={setGameGestureActive}
       />}
-    {started && !oddball && game.id !== 'clue-circle' ? <GameButton tone="ghost" onPress={() => setStarted(false)}>Change players</GameButton> : null}
+    {started && !oddball && game.id !== 'clue-circle' && game.id !== 'jeopardy' ? <GameButton tone="ghost" onPress={() => setStarted(false)}>Change players</GameButton> : null}
   </ConnectionGameFrame>;
 }
 

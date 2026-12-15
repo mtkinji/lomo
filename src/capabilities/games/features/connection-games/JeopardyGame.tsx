@@ -66,7 +66,7 @@ export function JeopardyTable({ players, episode, onReplay }: { players: string[
           </View>
           {game.used.length === 0 && <Text style={styles.hint}>{secondRound
             ? 'Clues are worth double. Two Daily Doubles are hidden on this board.'
-            : 'One person hosts. Pick a category and value, then raise a hand to answer in the form of a question.'}</Text>}
+            : 'Pick a clue and answer first. A miss or pass gives the next player a turn.'}</Text>}
         </>;
       case 'double': {
         const limit = doubleLimit(game);
@@ -80,21 +80,14 @@ export function JeopardyTable({ players, episode, onReplay }: { players: string[
               onPress={() => dispatch({ type: 'stake', amount, player: picker })}>{amount}</GameButton>)}</View>
         </>;
       }
-      case 'reading':
-        return <>
-          <JeopardyCard key={`clue-${turn.tile}`} flipFrom={!turn.tried.length ? String(turn.stake ?? clue?.value) : undefined} eyebrow={`${clue?.category} · ${turn.stake ?? clue?.value} points`} title={clue?.prompt} />
-          {game.verdict && <Text accessibilityLiveRegion="polite" style={styles.title}>{players[game.verdict.player]} · {game.verdict.change} points</Text>}
-          <Text style={styles.hint}>{turn.stake !== undefined ? `Only ${players[picker]} answers.` : 'Who’s answering?'} Select a player, then tap Speak answer.</Text>
-          <View style={styles.actions}>{players.map((name, player) => {
-            if (turn.tried.includes(player) || (turn.stake !== undefined && player !== picker)) return null;
-            return <GameButton key={player} tone="paper" accessibilityLabel={`Call on ${name}`} onPress={() => dispatch({ type: 'call', player })}>{name}</GameButton>;
-          })}</View>
-          <GameButton tone="ghost" onPress={() => dispatch({ type: 'pass' })}>Nobody answers</GameButton>
-        </>;
       case 'judging':
         return <>
-          <JeopardyCard key="answering" eyebrow={clue?.category} title={clue?.prompt} />
-          <JeopardyAnswerEntry key={turn.player} player={players[turn.player]} onAnswer={text => dispatch({ type: 'answer', text })} />
+          <JeopardyCard key={`clue-${turn.tile}`} flipFrom={turn.attempt === 1 ? String(turn.stake ?? clue?.value) : undefined}
+            eyebrow={`${clue?.category} · ${turn.stake ?? clue?.value} points`} title={clue?.prompt} />
+          {game.verdict && <Text accessibilityLiveRegion="polite" style={styles.title}>{players[game.verdict.player]} · {game.verdict.change} points</Text>}
+          <JeopardyAnswerEntry key={turn.player} player={players[turn.player]}
+            onAnswer={text => dispatch({ type: 'answer', player: turn.player, text })} />
+          <GameButton tone="ghost" onPress={() => dispatch({ type: 'pass', player: turn.player })}>Pass</GameButton>
         </>;
       case 'resolved':
         return <>
@@ -106,7 +99,7 @@ export function JeopardyTable({ players, episode, onReplay }: { players: string[
       case 'finalChoice':
         return <>
           <JeopardyCard eyebrow="FINAL JEOPARDY" title={episode.final.category}
-            copy={`One shared clue for ${finalClueValue.toLocaleString()} points. Anyone can answer. A miss costs the same and opens the clue to the others.`} />
+            copy={`One shared clue for ${finalClueValue.toLocaleString()} points. ${players[picker]} answers first. A miss costs the same. Play continues in seating order.`} />
           <GameButton tone="turmeric" onPress={() => dispatch({ type: 'playFinal' })}>Play final clue</GameButton>
           <GameButton tone="ghost" onPress={() => dispatch({ type: 'skipFinal' })}>Finish with current scores</GameButton>
         </>;
